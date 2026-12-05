@@ -1454,16 +1454,16 @@
 
         <!-- Manage Published Projects -->
         <div class="pt-4 border-t border-white/[0.09]">
-          <div class="font-mono text-[11px] uppercase text-stone mb-2.5">Published Projects (<span id="admin-proj-count">13</span>)</div>
-          <div id="admin-project-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
+          <div class="font-mono text-[11px] uppercase text-stone mb-2.5">Published Projects (<span id="admin-proj-count">13</span>) — Add Photos or Delete</div>
+          <div id="admin-project-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
         </div>
       </div>
 
       <!-- TAB 5: CLIENT LOGOS, FEEDBACK & FAQS -->
       <div id="admin-panel-socialproof" class="admin-panel hidden space-y-6">
         <form onsubmit="addClientLogo(event)" class="space-y-2.5">
-          <div class="font-mono text-xs uppercase text-brass">1. Add Collaborator / Client Logo</div>
-          <p class="font-mono text-[10px] text-stone">Multi-colored logos are automatically styled into a clean uniform monochrome finish.</p>
+          <div class="font-mono text-xs uppercase text-brass">1. Bulk Upload Collaborator / Client Logos</div>
+          <p class="font-mono text-[10px] text-stone">Select 1 or multiple logo files at once—company names are auto-detected from filenames and styled in uniform monochrome.</p>
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-obsidian glass-border">
             <span class="font-mono text-[10px] text-stone">Logo Color Finish:</span>
             <select id="logo-style-select" onchange="updateLogoStyle()" class="px-2.5 py-1 rounded bg-charcoal glass-border text-brass text-[11px] font-mono">
@@ -1472,9 +1472,9 @@
               <option value="original">Original Brand Colors</option>
             </select>
           </div>
-          <input type="text" id="logo-name-input" required placeholder="Company Name (e.g., Tata / Reliance)" class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
-          <input type="file" id="logo-file-input" accept="image/*" class="block w-full text-xs text-stone file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-panel file:text-brass" />
-          <button type="submit" class="w-full py-2.5 rounded-lg bg-brass text-obsidian font-semibold text-xs uppercase">Add to Collaborators Slider</button>
+          <input type="text" id="logo-name-input" placeholder="Company Name (Optional when uploading multiple files)" class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          <input type="file" id="logo-file-input" accept="image/*" multiple class="block w-full text-xs text-stone file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-panel file:text-brass" />
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-brass text-obsidian font-semibold text-xs uppercase">Upload Logo(s) to Slider</button>
         </form>
 
         <form onsubmit="addClientReview(event)" class="space-y-2.5 pt-4 border-t border-white/[0.09]">
@@ -2093,21 +2093,29 @@
 
     function addClientLogo(e) {
       e.preventDefault();
-      const name = document.getElementById('logo-name-input').value.trim();
-      const file = document.getElementById('logo-file-input').files[0];
-      if (!name) return;
+      const customName = document.getElementById('logo-name-input').value.trim();
+      const files = Array.from(document.getElementById('logo-file-input').files || []);
+      if (!customName && files.length === 0) return;
 
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          studioState.clientLogos.unshift({ name, img: ev.target.result });
-          saveStudioState();
-          renderClientLogos();
-          e.target.reset();
-        };
-        reader.readAsDataURL(file);
+      if (files.length > 0) {
+        let loaded = 0;
+        files.forEach((file) => {
+          const autoName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').trim();
+          const finalName = (files.length === 1 && customName) ? customName : (autoName || customName || 'Partner');
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            studioState.clientLogos.unshift({ name: finalName, img: ev.target.result });
+            loaded++;
+            if (loaded === files.length) {
+              saveStudioState();
+              renderClientLogos();
+              e.target.reset();
+            }
+          };
+          reader.readAsDataURL(file);
+        });
       } else {
-        studioState.clientLogos.unshift({ name, img: "" });
+        studioState.clientLogos.unshift({ name: customName, img: "" });
         saveStudioState();
         renderClientLogos();
         e.target.reset();
@@ -2166,199 +2174,42 @@
       document.getElementById('admin-proj-count').textContent = studioState.projects.length;
       document.getElementById('count-all').textContent = studioState.projects.length;
       document.getElementById('admin-project-list').innerHTML = studioState.projects.map(p => `
-        <div class="flex items-center justify-between p-2.5 rounded-lg bg-obsidian glass-border text-xs">
-          <div class="truncate pr-2">
-            <div class="text-satvario font-medium truncate">${p.title} <span class="text-brass font-mono text-[10px]">(${p.area})</span></div>
-            <div class="font-mono text-[10px] text-stone">${p.category} • ${p.location}</div>
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-obsidian glass-border text-xs">
+          <div class="truncate pr-1">
+            <div class="text-satvario font-medium truncate">${p.title} <span class="text-brass font-mono text-[10px]">(${p.images.length} photos)</span></div>
+            <div class="font-mono text-[10px] text-stone">${p.category} • ${p.area}</div>
           </div>
-          <button onclick="deleteProject(${p.id})" class="px-2 py-1 rounded bg-red-500/15 text-red-400 font-mono text-[10px] hover:bg-red-500/25 shrink-0">Delete</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <label class="cursor-pointer px-2 py-1 rounded bg-brass/15 text-brass font-mono text-[10px] hover:bg-brass/25" title="Upload multiple additional photos to this project">
+              + Photos
+              <input type="file" accept="image/*" multiple class="hidden" onchange="appendPhotosToProject(event, ${p.id})" />
+            </label>
+            <button onclick="deleteProject(${p.id})" class="px-2 py-1 rounded bg-red-500/15 text-red-400 font-mono text-[10px] hover:bg-red-500/25">Delete</button>
+          </div>
         </div>
       `).join('');
 
       initCardTilt();
     }
 
-    function filterProjects(category) {
-      activeCategory = category;
-      document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.className = btn.dataset.filter === category
-          ? 'filter-btn active px-4 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider bg-brass text-obsidian font-semibold transition'
-          : 'filter-btn px-4 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider bg-panel glass-border text-stone hover:text-satvario transition';
-      });
-      renderProjects(category);
-    }
+    function appendPhotosToProject(e, projectId) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const proj = studioState.projects.find(item => item.id === projectId);
+      if (!proj) return;
 
-    function deleteProject(id) {
-      studioState.projects = studioState.projects.filter(p => p.id !== id);
-      saveStudioState();
-      renderProjects(activeCategory);
-    }
-
-    // Lightbox Case Study Modal with True Native Aspect Ratio & Natural Scale (No Manual Toggle)
-    let currentModalProject = null;
-    let currentModalPhotoIndex = 0;
-
-    function openProjectModal(id) {
-      const p = studioState.projects.find(item => item.id === id);
-      if (!p) return;
-      currentModalProject = p;
-      currentModalPhotoIndex = 0;
-      renderModalContent();
-      const modal = document.getElementById('project-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function selectModalPhoto(idx) {
-      currentModalPhotoIndex = idx;
-      renderModalContent();
-    }
-
-    function renderModalContent() {
-      const p = currentModalProject;
-      const activePhoto = p.images[currentModalPhotoIndex] || p.images[0];
-      const inquirySubject = encodeURIComponent(`Project Inquiry: Similar to ${p.title} (${p.area})`);
-      const waDigits = (studioState.whatsappDigits || '919867772262').replace(/\D/g, '');
-
-      document.getElementById('modal-body').innerHTML = `
-        <div class="p-6 sm:p-10 space-y-8">
-          
-          <!-- Modal Header -->
-          <div>
-            <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-brass uppercase tracking-wider">
-              <span>${p.category}</span>
-              <span>•</span>
-              <span>${p.location}</span>
-              <span>•</span>
-              <span>${p.area}</span>
-            </div>
-            <h3 class="font-serif text-3xl sm:text-5xl text-satvario mt-2">${p.title}</h3>
-          </div>
-
-          <!-- Native Aspect Ratio Photo Stage (Automatically preserves Landscape, Portrait, or Square scale) -->
-          <div class="rounded-2xl bg-obsidian glass-border p-3 sm:p-5 flex flex-col items-center justify-center">
-            <div class="w-full flex items-center justify-center overflow-hidden rounded-xl bg-panel/60">
-              <img 
-                src="${activePhoto.url}" 
-                alt="${activePhoto.caption || p.title}" 
-                class="w-auto h-auto max-w-full max-h-[68vh] object-contain mx-auto block"
-              />
-            </div>
-            <div class="w-full flex items-center justify-between mt-3 px-1 font-mono text-[11px] text-stone">
-              <span>${activePhoto.caption || p.title}</span>
-              <span class="uppercase text-brass">Native Scale • ${currentModalPhotoIndex + 1} / ${p.images.length}</span>
-            </div>
-          </div>
-
-          <!-- Multi-Photo Thumbnail Strip (Preserves Native Thumbnail Proportions) -->
-          ${p.images.length > 1 ? `
-            <div class="flex items-center gap-3 overflow-x-auto pb-2">
-              ${p.images.map((img, idx) => `
-                <button onclick="selectModalPhoto(${idx})" class="shrink-0 h-20 rounded-lg overflow-hidden border-2 bg-obsidian transition ${idx === currentModalPhotoIndex ? 'border-brass scale-105' : 'border-transparent opacity-60 hover:opacity-100'}">
-                  <img src="${img.url}" alt="View ${idx + 1}" class="h-full w-auto object-contain" />
-                </button>
-              `).join('')}
-            </div>
-          ` : ''}
-
-          <!-- Specifications & About Client -->
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-            <div class="md:col-span-7 space-y-4">
-              <div class="font-mono text-xs uppercase tracking-wider text-brass">Scope &amp; Architectural Brief</div>
-              <p class="text-stone text-sm sm:text-base leading-relaxed">${p.summary}</p>
-              ${p.clientAbout ? `
-                <div class="p-4 rounded-xl bg-obsidian glass-border">
-                  <div class="font-mono text-[10px] uppercase tracking-wider text-brass mb-1">About The Client</div>
-                  <p class="text-xs sm:text-sm text-stone leading-relaxed">${p.clientAbout}</p>
-                </div>
-              ` : ''}
-            </div>
-
-            <div class="md:col-span-5 space-y-4">
-              <div class="p-4 rounded-xl bg-obsidian glass-border font-mono space-y-3">
-                <div class="flex justify-between text-xs"><span class="text-stone">CARPET AREA:</span><span class="text-satvario">${p.area}</span></div>
-                <div class="flex justify-between text-xs"><span class="text-stone">LOCATION:</span><span class="text-brass">${p.location}</span></div>
-                <div class="flex justify-between text-xs"><span class="text-stone">EXECUTION:</span><span class="text-emerald-400">Turnkey Delivery</span></div>
-              </div>
-              <div>
-                <div class="font-mono text-[10px] uppercase text-stone mb-2">Key Specifications &amp; Finishes</div>
-                <div class="flex flex-wrap gap-1.5">
-                  ${p.materials.map(m => `<span class="px-2.5 py-1 rounded bg-obsidian glass-border font-mono text-[11px] text-satvario">${m}</span>`).join('')}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Direct Action Buttons (WhatsApp & Email only — no raw phone number displayed) -->
-          <div class="pt-5 border-t border-white/[0.09] flex flex-col sm:flex-row gap-3">
-            <a href="https://wa.me/${waDigits}?text=${inquirySubject}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-semibold text-xs uppercase tracking-wider transition">
-              Chat on WhatsApp
-            </a>
-            <a href="mailto:${studioState.email}?subject=${inquirySubject}" class="flex-1 text-center py-3.5 px-5 rounded-xl bg-panel glass-border text-satvario font-mono text-xs uppercase tracking-wider transition">
-              Request Similar BOQ via Email
-            </a>
-          </div>
-        </div>
-      `;
-    }
-
-    function closeProjectModal() {
-      const modal = document.getElementById('project-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // Add Multi-Photo Project from Studio Admin (Preserves Native Photo Dimensions Automatically)
-    function addMultiPhotoProject(e) {
-      e.preventDefault();
-      const title = document.getElementById('np-title').value.trim();
-      const category = document.getElementById('np-category').value;
-      const location = document.getElementById('np-location').value.trim();
-      const area = document.getElementById('np-area').value.trim();
-      const summary = document.getElementById('np-summary').value.trim();
-      const files = Array.from(document.getElementById('np-files').files);
-
-      const finalizeProject = (imgArray) => {
-        studioState.projects.unshift({
-          id: Date.now(),
-          title,
-          category,
-          location,
-          area,
-          scope: summary,
-          clientAbout: summary,
-          materials: ["Turnkey Fit-Out", "Custom Modular Furniture", "MEP & Lighting"],
-          summary,
-          images: imgArray
-        });
-        saveStudioState();
-        filterProjects('All');
-        e.target.reset();
-        toggleAdminDrawer();
-        document.getElementById('section-05').scrollIntoView({ behavior: 'smooth' });
-      };
-
-      if (files.length === 0) {
-        finalizeProject([{
-          url: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80",
-          caption: `${title} — Primary View`
-        }]);
-        return;
-      }
-
-      const loadedImages = [];
       let processed = 0;
-
       files.forEach((file, idx) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
-          loadedImages[idx] = {
+          proj.images.push({
             url: ev.target.result,
-            caption: `${title} — View 0${idx + 1}`
-          };
+            caption: `${proj.title} — View 0${proj.images.length + 1}`
+          });
           processed++;
           if (processed === files.length) {
-            finalizeProject(loadedImages);
+            saveStudioState();
+            renderProjects(activeCategory);
           }
         };
         reader.readAsDataURL(file);
