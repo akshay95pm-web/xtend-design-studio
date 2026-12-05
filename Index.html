@@ -1,0 +1,3297 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Xtend Design Studio | Interior Turnkey Work & Architectural Fit-Outs Mumbai</title>
+  <meta name="description" content="Xtend Design Studio — Delivering 2,00,000+ sq. ft. of corporate workspaces, R&D labs, healthcare clinics, and turnkey commercial interiors across Mumbai." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js for Subtle 3D Architectural Spatial Wireframe -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            charcoal: '#111115',
+            panel: '#18181E',
+            brass: '#C6A87C',
+            brassLight: '#E0C69E',
+            satvario: '#F5F3EE',
+            stone: '#9E9A90',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #09090B;
+      color: #F5F3EE;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Architectural Blueprint Grid */
+    .arch-grid {
+      background-size: 72px 72px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Hairline Architectural Borders */
+    .glass-border {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .glass-border-brass {
+      border: 1px solid rgba(198, 168, 124, 0.35);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #09090B; }
+    ::-webkit-scrollbar-thumb { background: #27272F; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #C6A87C; }
+
+    /* Custom Architectural Reticle Cursor (Desktop Pointer Only) */
+    @media (hover: hover) and (pointer: fine) {
+      #arch-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 38px;
+        height: 38px;
+        border: 1px solid rgba(198, 168, 124, 0.65);
+        border-radius: 9999px;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate3d(-50%, -50%, 0);
+        transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #arch-cursor-dot {
+        width: 4px;
+        height: 4px;
+        background-color: #C6A87C;
+        border-radius: 9999px;
+      }
+      body.cursor-hover #arch-cursor {
+        width: 66px;
+        height: 66px;
+        background-color: rgba(198, 168, 124, 0.12);
+        border-color: #E0C69E;
+      }
+    }
+    @media (hover: none), (pointer: coarse) {
+      #arch-cursor { display: none !important; }
+    }
+
+    /* Masked Editorial Line Reveal */
+    .line-mask {
+      overflow: hidden;
+      display: block;
+    }
+    .line-reveal {
+      display: block;
+      transform: translateY(105%);
+      opacity: 0;
+      transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease;
+    }
+    .line-reveal.in-view {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Infinite Collaborators Marquee */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 45s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* 3D Perspective Card Tilt */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+
+    /* Range Slider Styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(245, 243, 238, 0.12);
+      height: 4px;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #C6A87C;
+      border: 3px solid #09090B;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(198, 168, 124, 0.55);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+    /* Smooth Cinematic Blur-to-Clear Chapter Transitions (GPU-Adaptive) */
+    .chapter-section {
+      position: relative;
+      opacity: 0.25;
+      transform: translateY(24px);
+      transition:
+        filter 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+      .chapter-section {
+        filter: blur(12px);
+      }
+      .chapter-section.chapter-in-view {
+        filter: blur(0px);
+      }
+      .chapter-section.chapter-passed {
+        filter: blur(3px);
+      }
+    }
+    .chapter-section.chapter-in-view {
+      opacity: 1;
+      transform: translateY(0px);
+    }
+    .chapter-section.chapter-passed {
+      opacity: 0.78;
+      transform: translateY(-4px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .chapter-section, .reveal, .line-reveal {
+        filter: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brass selection:text-obsidian">
+
+  <!-- Top Scroll Progress Hairline -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-brass via-brassLight to-brass z-50 w-0 transition-all duration-75"></div>
+
+  <!-- Custom Architectural Reticle Cursor -->
+  <div id="arch-cursor" aria-hidden="true">
+    <div id="arch-cursor-dot"></div>
+  </div>
+
+  <!-- ==================== STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-obsidian/85 backdrop-blur-xl border-b border-white/[0.09]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Custom Architectural SVG Monogram + Unified XTEND DESIGN STUDIO Wordmark -->
+        <a href="#section-01" class="flex items-center gap-3.5 group">
+          <div id="brand-logo-box" class="w-11 h-11 rounded-xl bg-panel glass-border-brass flex items-center justify-center relative overflow-hidden shrink-0">
+            <div class="absolute inset-0 bg-brass/10 group-hover:bg-brass/20 transition"></div>
+            <!-- Bespoke Architectural SVG Emblem (Replaced if custom image uploaded) -->
+            <svg id="brand-svg-mark" class="w-7 h-7 text-brass relative z-10 transition-transform duration-500 group-hover:scale-105" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="34" height="34" rx="5" stroke="currentColor" stroke-opacity="0.32" stroke-width="1"/>
+              <path d="M9 9L31 31M31 9L9 31" stroke="#F5F3EE" stroke-width="2.1" stroke-linecap="square"/>
+              <path d="M9 15V9H15M31 15V9H25M9 25V31H15M31 25V31H25" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+              <circle cx="20" cy="20" r="2.2" fill="currentColor"/>
+            </svg>
+            <!-- Custom Letter Monogram Overlay (Shown when custom letters are entered in Admin) -->
+            <span id="brand-letter-mark" class="hidden relative z-10 font-sans text-base font-extrabold tracking-tight text-brass">X</span>
+            <!-- Uploaded Custom Logo Image -->
+            <img id="brand-custom-img" src="" alt="Xtend Design Studio Logo" class="hidden relative z-10 w-full h-full object-contain p-1.5" />
+          </div>
+          <div>
+            <div class="font-sans text-base sm:text-lg font-bold tracking-[0.2em] text-satvario uppercase leading-none group-hover:text-brassLight transition">
+              XTEND DESIGN STUDIO
+            </div>
+            <div class="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.28em] text-brass mt-1.5">
+              INTERIOR TURNKEY WORK
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (Clean, No Numbers) -->
+        <nav class="hidden xl:flex items-center gap-6 text-[11px] font-mono uppercase tracking-wider text-stone">
+          <a href="#section-01" class="hover:text-satvario transition">Studio</a>
+          <a href="#section-02" class="hover:text-satvario transition">Leadership</a>
+          <a href="#section-03" class="hover:text-satvario transition">Sequence</a>
+          <a href="#section-04" class="hover:text-satvario transition">3D Proof</a>
+          <a href="#section-05" class="hover:text-satvario transition">Works</a>
+          <a href="#section-06" class="hover:text-satvario transition">BOQ</a>
+          <a href="#section-07" class="hover:text-satvario transition">Contact</a>
+        </nav>
+
+        <!-- Social Connectors & Studio Admin Pill -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden md:flex items-center gap-1.5">
+            <a id="nav-linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="p-2 rounded-lg bg-panel/80 hover:bg-panel glass-border text-stone hover:text-brass transition" title="LinkedIn">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a id="nav-instagram" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-2 rounded-lg bg-panel/80 hover:bg-panel glass-border text-stone hover:text-brass transition" title="Instagram">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            </a>
+          </div>
+
+          <!-- Studio Admin Pill Button (Hidden from public visitors until unlocked) -->
+          <button id="navbar-admin-pill" onclick="openStudioAdmin()" class="hidden items-center gap-2 px-3.5 py-2 rounded-full bg-panel hover:bg-panel/80 glass-border-brass text-xs font-mono text-brass transition" title="Open Visual Site & Portfolio Editor">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Studio Admin</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-lg bg-panel glass-border text-satvario" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-charcoal border-b border-white/[0.09] px-4 pt-3 pb-6 space-y-2">
+      <a href="#section-01" onclick="toggleMobileMenu()" class="block py-2 text-sm text-satvario hover:text-brass">Studio Overview</a>
+      <a href="#section-02" onclick="toggleMobileMenu()" class="block py-2 text-sm text-satvario hover:text-brass">About Us &amp; Core Leadership</a>
+      <a href="#section-03" onclick="toggleMobileMenu()" class="block py-2 text-sm text-satvario hover:text-brass">Architectural Sequence</a>
+      <a href="#section-04" onclick="toggleMobileMenu()" class="block py-2 text-sm text-satvario hover:text-brass">Render-to-Reality Proof</a>
+      <a href="#section-05" onclick="toggleMobileMenu()" class="block py-2 text-sm text-satvario hover:text-brass">Selected Works (13 Projects)</a>
+      <a href="#section-06" onclick="toggleMobileMenu()" class="block py-2 text-sm text-satvario hover:text-brass">2026 Mumbai BOQ Estimator</a>
+      <a href="#section-07" onclick="toggleMobileMenu()" class="block py-2 text-sm text-satvario hover:text-brass">Client Feedback, FAQs &amp; Inquiry</a>
+      <div class="pt-3 flex flex-wrap gap-2">
+        <a href="mailto:info@xtenddesignstudio.com" class="flex-1 text-center py-2.5 px-3 rounded-lg bg-panel glass-border text-satvario font-mono text-xs">info@xtenddesignstudio.com</a>
+        <a id="mobile-wa-btn" href="https://wa.me/919867772262" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-mono text-xs">WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SECTION 01: HERO & STUDIO OVERVIEW ==================== -->
+  <section id="section-01" data-chapter="01" class="chapter-section chapter-in-view relative min-h-screen flex flex-col justify-between pt-28 pb-0 overflow-hidden arch-grid border-b border-white/[0.12]">
+    
+    <!-- Parallax Architectural Image Backdrop -->
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <img 
+        id="hero-bg-img"
+        src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=85" 
+        onerror="this.src='https://placehold.co/1920x1080/111115/C6A87C?text=Xtend+Design+Studio+Mumbai'"
+        alt="Xtend Design Studio Interior Turnkey Work" 
+        class="w-full h-full object-cover opacity-20 scale-110 will-change-transform"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/95 via-obsidian/85 to-obsidian"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/95 to-obsidian/65"></div>
+    </div>
+
+    <!-- Main Hero Content: Split Left Editorial Typography + Right Dedicated 3D CAD Stage -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 my-auto py-10 lg:py-16 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        
+        <!-- Left 7 Columns: Pure Unobstructed High-Contrast Editorial Copy -->
+        <div class="lg:col-span-7 relative z-20">
+          <!-- Studio Location Stamp -->
+          <div class="inline-flex flex-wrap items-center gap-3 px-4 py-1.5 rounded-full bg-panel/95 backdrop-blur-md glass-border-brass mb-7">
+            <span class="w-2 h-2 rounded-full bg-brass"></span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-brassLight">
+              GOREGAON W, MUMBAI • INTERIOR TURNKEY WORK
+            </span>
+            <span class="hidden sm:inline font-mono text-[10px] text-stone">EST. 2021</span>
+          </div>
+
+          <!-- Monumental Editorial Headline (100% Clear Dark Backdrop) -->
+          <h1 id="hero-headline" class="font-serif text-4xl sm:text-6xl xl:text-[76px] font-medium tracking-tight text-satvario leading-[1.03] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+            <span class="line-mask"><span class="line-reveal">Architectural Precision.</span></span>
+            <span class="line-mask"><span class="line-reveal" style="transition-delay: 140ms;"><span class="italic text-brass">Turnkey Execution.</span></span></span>
+          </h1>
+
+          <!-- Hero Subheadline -->
+          <p id="hero-subheadline" class="mt-6 text-base sm:text-lg text-satvario/80 max-w-xl leading-relaxed font-light reveal">
+            Delivering 2,00,000+ sq. ft. of high-performing corporate workspaces, R&amp;D labs, healthcare clinics, and bespoke commercial interiors across Mumbai.
+          </p>
+
+          <!-- Primary CTAs: Portfolio, Official Email & WhatsApp Button -->
+          <div class="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5 reveal">
+            <a href="#section-05" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-brass hover:bg-brassLight text-obsidian font-semibold text-sm tracking-wide transition shadow-xl shadow-brass/15">
+              <span>Explore All 13 Projects</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <a id="hero-email-btn" href="mailto:info@xtenddesignstudio.com" class="inline-flex items-center justify-center gap-2.5 px-5 py-4 rounded-xl bg-panel/95 hover:bg-panel glass-border text-satvario font-mono text-xs tracking-wide transition">
+              <span class="text-brass">✉</span>
+              <span id="hero-email-text">info@xtenddesignstudio.com</span>
+            </a>
+
+            <a id="hero-wa-btn" href="https://wa.me/919867772262?text=Hello%20Xtend%20Design%20Studio%2C%20I%20would%20like%20to%20discuss%20an%20interior%20project." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-5 py-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 font-mono text-xs tracking-wide transition">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.29.75 1.24 1.61 2.01 1.11.99 204 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38Z"/></svg>
+              <span>Chat on WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- Address & Social Connectors Bar -->
+          <div class="mt-7 flex flex-wrap items-center gap-4 font-mono text-xs text-stone reveal">
+            <span>Unit No. 27, Ground Floor, Topiwala Center, Jawahar Nagar, Goregaon W, Mumbai - 400104</span>
+            <span class="hidden sm:inline text-white/15">|</span>
+            <div class="flex items-center gap-3">
+              <a id="hero-linkedin-link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="text-brassLight hover:text-brass transition">LinkedIn ↗</a>
+              <span class="text-white/15">/</span>
+              <a id="hero-instagram-link" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="text-brassLight hover:text-brass transition">Instagram ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Dedicated Interactive 3D CAD Floorplan Viewport (Never overlaps text) -->
+        <div class="lg:col-span-5 reveal">
+          <div id="hero-3d-stage" class="relative w-full h-[320px] sm:h-[400px] lg:h-[450px] rounded-3xl bg-charcoal/75 backdrop-blur-md glass-border-brass overflow-hidden shadow-2xl">
+            <!-- Corner HUD Badges -->
+            <div class="absolute top-4 left-4 right-4 z-10 flex items-center justify-between pointer-events-none font-mono text-[10px]">
+              <span id="cad-stage-label" class="px-2.5 py-1 rounded-md bg-obsidian/85 glass-border text-brass uppercase tracking-widest">
+                ● CAD PLAN: CORPORATE FLOORPLATE
+              </span>
+              <span class="px-2.5 py-1 rounded-md bg-obsidian/85 glass-border text-stone">
+                MOVE CURSOR TO ORBIT
+              </span>
+            </div>
+
+            <!-- Dedicated Three.js Canvas -->
+            <canvas id="hero-3d-canvas" class="w-full h-full block"></canvas>
+
+            <!-- Optional Custom Image Override (If user uploads a 3D render/model preview later) -->
+            <img id="hero-3d-custom-img" src="" alt="Custom 3D Architectural View" class="hidden w-full h-full object-cover" />
+
+            <!-- Bottom CAD Telemetry Footer -->
+            <div class="absolute bottom-3.5 left-4 right-4 z-10 flex items-center justify-between pointer-events-none font-mono text-[10px] text-stone/80">
+              <span id="cad-stage-zones">ZONES: RECEPTION • CABINS • BOARDROOM • BAYS</span>
+              <span class="text-brass">SCALE 1:100</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Studio Credentials Bar -->
+    <div class="relative z-10 border-t border-white/[0.09] bg-charcoal/95 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.09]">
+          <div class="pt-2 lg:pt-0">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-stone">Established</div>
+            <div class="font-serif text-2xl sm:text-3xl text-satvario mt-1">2021 <span class="text-xs font-mono text-brass">Mumbai HQ</span></div>
+          </div>
+          <div class="pt-4 lg:pt-0 lg:pl-8">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-stone">Leadership Pedigree</div>
+            <div class="font-serif text-2xl sm:text-3xl text-satvario mt-1">10+ Years <span class="text-xs font-mono text-brass">Experience</span></div>
+          </div>
+          <div class="pt-4 lg:pt-0 lg:pl-8">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-stone">Executed Footprint</div>
+            <div class="font-serif text-2xl sm:text-3xl text-satvario mt-1">2,00,000+ <span class="text-xs font-mono text-brass">Sq. Ft. Delivered</span></div>
+          </div>
+          <div class="pt-4 lg:pt-0 lg:pl-8">
+            <div class="font-mono text-[10px] uppercase tracking-widest text-stone">Enterprise Trust</div>
+            <div class="font-serif text-2xl sm:text-3xl text-satvario mt-1">50+ Clients <span class="text-xs font-mono text-brass">Pan-India</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 01 / OUR VALUED COLLABORATORS MARQUEE ==================== -->
+  <section aria-label="Our Valued Collaborators" class="py-10 bg-charcoal border-b border-white/[0.09] overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 flex items-center justify-between">
+      <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-stone">01 / Our Valued Collaborators &amp; Enterprise Clients</span>
+      <button onclick="openStudioAdmin('socialproof')" class="admin-only-trigger hidden font-mono text-[10px] text-brass hover:underline">+ Upload Client Logo</button>
+    </div>
+
+    <div class="marquee-wrapper relative w-full overflow-hidden py-3">
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-charcoal to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-charcoal to-transparent z-10"></div>
+
+      <div id="client-marquee-track" class="marquee-track flex items-center gap-6 px-6">
+        <!-- Populated dynamically with all 28 collaborators from XTEND PROFILE_2026.pdf -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 02: ABOUT US, CORE LEADERSHIP & 28 COLLABORATORS ==================== -->
+  <section id="section-02" data-chapter="02" class="chapter-section py-24 lg:py-32 bg-obsidian relative border-b border-white/[0.12]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Pill Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-12 border-b border-white/[0.08]">
+        <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-charcoal glass-border-brass">
+          <span class="w-2 h-2 rounded-full bg-brass"></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-brassLight">About Us &amp; Core Leadership</span>
+        </div>
+        <span class="font-mono text-[11px] text-stone uppercase tracking-widest">Xtend Design Studio</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        
+        <!-- Left Column: About Studio, 7 Core Services & Leadership Team -->
+        <div class="lg:col-span-5 space-y-8 reveal">
+          <div>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium text-satvario leading-[1.08]">
+              Principal-Led Design &amp; <span class="italic text-brass">Turnkey Execution.</span>
+            </h2>
+            <p class="mt-5 text-stone text-sm sm:text-base leading-relaxed">
+              Established in 2021 with over a decade of industry leadership, <strong class="text-satvario font-medium">Xtend Design Studio</strong> has delivered <strong class="text-satvario font-medium">2,00,000+ sq. ft.</strong> of corporate office interiors, specialized R&amp;D labs, healthcare clinics, and commercial spaces for <strong class="text-satvario font-medium">50+ enterprise clients</strong>.
+            </p>
+          </div>
+
+          <!-- 7 Services Offered (From Page 4 of XTEND PROFILE_2026.pdf) -->
+          <div class="p-6 rounded-2xl bg-charcoal glass-border">
+            <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-brass mb-3.5">Services We Offer</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-lg bg-obsidian glass-border font-mono text-xs text-satvario">Space Planning</span>
+              <span class="px-3 py-1.5 rounded-lg bg-obsidian glass-border font-mono text-xs text-satvario">Design Concepts</span>
+              <span class="px-3 py-1.5 rounded-lg bg-obsidian glass-border font-mono text-xs text-brassLight">Turnkey Projects</span>
+              <span class="px-3 py-1.5 rounded-lg bg-obsidian glass-border font-mono text-xs text-satvario">MEP Consultant</span>
+              <span class="px-3 py-1.5 rounded-lg bg-obsidian glass-border font-mono text-xs text-satvario">Modular Furniture</span>
+              <span class="px-3 py-1.5 rounded-lg bg-obsidian glass-border font-mono text-xs text-satvario">3D Visuals</span>
+              <span class="px-3 py-1.5 rounded-lg bg-obsidian glass-border font-mono text-xs text-satvario">Renovations</span>
+            </div>
+          </div>
+
+          <!-- Core Team Cards -->
+          <div class="space-y-4">
+            <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-stone">Meet Our Core Team</div>
+            
+            <div class="p-5 rounded-2xl bg-charcoal glass-border hover:border-brass/40 transition flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-panel glass-border-brass shrink-0 flex items-center justify-center font-serif text-xl font-semibold text-brass">
+                AP
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-serif text-xl font-semibold text-satvario">AKSHAY PARMAR</h3>
+                  <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-brass/15 text-brass">Founder &amp; Design Head</span>
+                </div>
+                <p class="text-stone text-xs sm:text-sm mt-2 leading-relaxed">
+                  Interior design expertise spanning over a decade, specializing in seamless project handling and execution. Deep market knowledge ensures exceptional results.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-charcoal glass-border hover:border-brass/40 transition flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-panel glass-border-brass shrink-0 flex items-center justify-center font-serif text-xl font-semibold text-brass">
+                SJ
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-serif text-xl font-semibold text-satvario">SHITAL JAWLEKAR</h3>
+                  <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-brass/15 text-brass">Creative Head &amp; Operations Lead</span>
+                </div>
+                <p class="text-stone text-xs sm:text-sm mt-2 leading-relaxed">
+                  With over a decade of experience, specializing in space planning and design development. A strong sense of aesthetics enhances her ability to create exceptional spaces.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Editable Flagship Spotlight Card -->
+        <div class="lg:col-span-7 reveal">
+          <div class="rounded-3xl bg-charcoal glass-border-brass overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 bg-panel/90 border-b border-white/[0.09] flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-brass"></span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-brassLight">Flagship Project Spotlight</span>
+              </div>
+              <button onclick="openStudioAdmin('showcase')" class="admin-only-trigger hidden font-mono text-[11px] text-stone hover:text-brass transition">
+                ✎ Edit Spotlight
+              </button>
+            </div>
+
+            <!-- Spotlight Image (Native Aspect Presentation) -->
+            <div class="relative bg-panel group flex items-center justify-center overflow-hidden">
+              <img 
+                id="showcase-img"
+                src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85" 
+                onerror="this.src='https://placehold.co/1200x750/18181E/C6A87C?text=Golden+Source+25000+SqFt'"
+                alt="Golden Source Corporate Headquarters" 
+                class="w-full h-auto max-h-[520px] object-cover group-hover:scale-105 transition duration-700"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent opacity-90 pointer-events-none"></div>
+              <div class="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <div id="showcase-category" class="font-mono text-[11px] uppercase tracking-widest text-brass">Corporate Offices</div>
+                  <h3 id="showcase-title" class="font-serif text-3xl sm:text-4xl text-satvario mt-0.5">Golden Source</h3>
+                </div>
+                <span id="showcase-location-badge" class="px-3.5 py-1.5 rounded-lg bg-obsidian/90 backdrop-blur-md glass-border font-mono text-xs text-satvario">
+                  Sakinaka Raiskaran, Andheri
+                </span>
+              </div>
+            </div>
+
+            <!-- Technical Specifications & About Client -->
+            <div class="p-6 sm:p-8 space-y-6">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-stone mb-3">Technical Specifications</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div class="p-3.5 rounded-xl bg-obsidian glass-border">
+                    <div class="font-mono text-[10px] text-stone uppercase">Carpet Area</div>
+                    <div id="showcase-area" class="font-mono text-sm text-satvario font-semibold mt-1">25,000 Sq. Ft.</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-obsidian glass-border">
+                    <div class="font-mono text-[10px] text-stone uppercase">Delivery</div>
+                    <div id="showcase-timeline" class="font-mono text-sm text-brass font-medium mt-1">Turnkey Fit-Out</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-obsidian glass-border">
+                    <div class="font-mono text-[10px] text-stone uppercase">Scope</div>
+                    <div id="showcase-scope" class="font-mono text-xs text-satvario mt-1">Workstations &amp; Lounges</div>
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-obsidian glass-border">
+                    <div class="font-mono text-[10px] text-stone uppercase">Key Zones</div>
+                    <div id="showcase-material" class="font-mono text-xs text-satvario mt-1">Reception, Cafeteria &amp; Pods</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-obsidian/90 glass-border">
+                <div class="font-mono text-[10px] uppercase tracking-[0.22em] text-brass mb-2">About The Client &amp; Mandate</div>
+                <p id="showcase-client-about" class="text-stone text-xs sm:text-sm leading-relaxed">
+                  Executed for enterprise financial software leader GoldenSource at Sakinaka Raiskaran, this 25,000 sq. ft. corporate campus features a hexagonal geometric feature reception, high-capacity ergonomic workstation bays, collaborative townhall cafeteria, and acoustic breakout lounges delivered under turnkey accountability.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 28-Brand Collaborators Infinite Marquee Integrated inside Section 02 -->
+      <div class="mt-20 pt-10 border-t border-white/[0.09] overflow-hidden">
+        <div class="mb-5 flex items-center justify-between">
+          <span class="font-mono text-[11px] uppercase tracking-[0.25em] text-stone">Our Valued Collaborators &amp; Enterprise Clients (28+ Brands)</span>
+          <button onclick="openStudioAdmin('socialproof')" class="admin-only-trigger hidden font-mono text-[10px] text-brass hover:underline">+ Upload Client Logo</button>
+        </div>
+
+        <div class="marquee-wrapper relative w-full overflow-hidden py-3">
+          <div class="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-obsidian to-transparent z-10"></div>
+          <div class="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-obsidian to-transparent z-10"></div>
+
+          <div id="client-marquee-track" class="marquee-track flex items-center gap-6 px-6">
+            <!-- Populated dynamically with all 28 collaborators -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 03: THE ARCHITECTURAL SEQUENCE (PINNED SCROLLYTELLING) ==================== -->
+  <section id="section-03" data-chapter="03" class="chapter-section py-24 lg:py-32 bg-charcoal border-b border-white/[0.12] arch-grid relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Pill Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-12 border-b border-white/[0.08]">
+        <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-obsidian glass-border-brass">
+          <span class="w-2 h-2 rounded-full bg-brass"></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-brassLight">The Architectural Sequence</span>
+        </div>
+        <span class="font-mono text-[11px] text-stone uppercase tracking-widest">Turnkey Methodology</span>
+      </div>
+
+      <div class="max-w-3xl mb-16 reveal">
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-satvario">
+          Four Precision Stages From <span class="italic text-brass">Site Audit to Handover.</span>
+        </h2>
+      </div>
+
+      <!-- Sticky Split-Screen Scrollytelling Container -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        
+        <!-- Left Scroll Chapters -->
+        <div class="lg:col-span-5 space-y-12 lg:space-y-36 lg:py-10">
+          
+          <div class="story-step active p-7 rounded-2xl bg-obsidian/90 glass-border cursor-pointer" data-step="0" onclick="activateStoryStep(0)">
+            <div class="flex items-center justify-between font-mono text-xs text-brass mb-3">
+              <span>01 / SPATIAL AUDIT &amp; MEP FEASIBILITY</span>
+              <span>PHASE 01</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-satvario mb-3">Spatial Audit &amp; MEP Feasibility</h3>
+            <p class="text-stone text-sm leading-relaxed">
+              On-site laser measurement, structural grid verification, HVAC tonnage planning, and electrical/fume-hood MEP load engineering prior to releasing Good-For-Construction drawings.
+            </p>
+          </div>
+
+          <div class="story-step p-7 rounded-2xl bg-obsidian/90 glass-border cursor-pointer" data-step="1" onclick="activateStoryStep(1)">
+            <div class="flex items-center justify-between font-mono text-xs text-brass mb-3">
+              <span>02 / CONCEPT &amp; PHOTOREALISTIC 3D</span>
+              <span>PHASE 02</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-satvario mb-3">Concept &amp; Photorealistic 3D Visuals</h3>
+            <p class="text-stone text-sm leading-relaxed">
+              Detailed space planning paired with ray-traced 3D renders and tactile finish boards—locking every veneer tone, fluted panel profile, and acoustic glass partition upfront.
+            </p>
+          </div>
+
+          <div class="story-step p-7 rounded-2xl bg-obsidian/90 glass-border cursor-pointer" data-step="2" onclick="activateStoryStep(2)">
+            <div class="flex items-center justify-between font-mono text-xs text-brass mb-3">
+              <span>03 / BOQ &amp; MODULAR ENGINEERING</span>
+              <span>PHASE 03</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-satvario mb-3">Transparent BOQ &amp; Modular Engineering</h3>
+            <p class="text-stone text-sm leading-relaxed">
+              Itemized Bill of Quantities with locked material specifications, factory-finished modular workstation engineering, and milestone-based delivery schedules.
+            </p>
+          </div>
+
+          <div class="story-step p-7 rounded-2xl bg-obsidian/90 glass-border cursor-pointer" data-step="3" onclick="activateStoryStep(3)">
+            <div class="flex items-center justify-between font-mono text-xs text-brass mb-3">
+              <span>04 / TURNKEY EXECUTION &amp; HANDOVER</span>
+              <span>PHASE 04</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-satvario mb-3">Turnkey Execution &amp; Snag-Free Handover</h3>
+            <p class="text-stone text-sm leading-relaxed">
+              Full-time site supervision across civil, carpentry, MEP, and cleanroom/acoustic trades, concluding with a comprehensive snag-free handover ready for immediate operations.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Right Sticky Visual Stage & HUD Telemetry -->
+        <div class="lg:col-span-7 lg:sticky lg:top-28">
+          <div class="relative rounded-3xl overflow-hidden bg-obsidian glass-border-brass aspect-[16/11] shadow-2xl">
+            <img 
+              id="story-visual-img"
+              src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85" 
+              alt="Architectural Sequence Stage" 
+              class="w-full h-full object-cover transition-all duration-700 scale-100"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+
+            <!-- Architectural HUD Overlay -->
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between font-mono text-[11px]">
+              <span id="story-hud-tag" class="px-3 py-1.5 rounded-lg bg-obsidian/85 backdrop-blur-md glass-border-brass text-brass">
+                ● 01 / SPATIAL AUDIT &amp; MEP FEASIBILITY
+              </span>
+              <span id="story-hud-metric" class="hidden sm:inline-block px-3 py-1.5 rounded-lg bg-obsidian/85 backdrop-blur-md glass-border text-satvario">
+                GRID TOLERANCE: ±1.5 MM
+              </span>
+            </div>
+
+            <div class="absolute bottom-5 left-6 right-6 flex items-end justify-between gap-4">
+              <div>
+                <div id="story-hud-caption" class="font-serif text-2xl sm:text-3xl text-satvario">
+                  Site Diagnostics &amp; MEP Load Engineering
+                </div>
+                <div id="story-hud-sub" class="font-mono text-xs text-stone mt-1">
+                  Bare-shell feasibility verification prior to GFC release
+                </div>
+              </div>
+              <div class="flex gap-1.5">
+                <span class="story-dot w-6 h-1.5 rounded-full bg-brass transition-all"></span>
+                <span class="story-dot w-2 h-1.5 rounded-full bg-satvario/25 transition-all"></span>
+                <span class="story-dot w-2 h-1.5 rounded-full bg-satvario/25 transition-all"></span>
+                <span class="story-dot w-2 h-1.5 rounded-full bg-satvario/25 transition-all"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 04: RENDER-TO-REALITY PRECISION ==================== -->
+  <section id="section-04" data-chapter="04" class="chapter-section py-24 lg:py-32 bg-obsidian border-b border-white/[0.12]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Pill Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-12 border-b border-white/[0.08]">
+        <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-charcoal glass-border-brass">
+          <span class="w-2 h-2 rounded-full bg-brass"></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-brassLight">Render-to-Reality Precision</span>
+        </div>
+        <span class="font-mono text-[11px] text-stone uppercase tracking-widest">3D vs. Executed Handover</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-5 reveal">
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium text-satvario leading-tight">
+            Revantage Advisory: <span class="italic text-brass">3D Concept vs. Site Handover.</span>
+          </h2>
+          <p class="mt-5 text-stone text-sm sm:text-base leading-relaxed">
+            Featured directly from pages 6 &amp; 7 of our 2026 profile: drag the brass divider across our <strong class="text-satvario font-medium">2,000 sq. ft. Revantage Advisory &amp; Realtors LLP</strong> workspace at Wadhwa Epicenter to compare the approved 3D visualization against the final executed office.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <span class="px-4 py-2 rounded-xl bg-charcoal glass-border font-mono text-xs text-brassLight">
+              ↔ Drag divider left or right
+            </span>
+            <button onclick="openStudioAdmin('comparison')" class="admin-only-trigger hidden px-3.5 py-2 rounded-xl bg-panel glass-border font-mono text-[11px] text-stone hover:text-brass transition">
+              ✎ Replace Slider Photos
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 reveal">
+          <div id="ba-container" class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden glass-border-brass select-none cursor-ew-resize shadow-2xl">
+            <!-- Executed Site Handover (Right) -->
+            <img 
+              id="ba-after-img"
+              src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=85" 
+              alt="Revantage Executed Site Handover" 
+              class="absolute inset-0 w-full h-full object-cover"
+            />
+            <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-md bg-obsidian/85 backdrop-blur-md glass-border font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+              ● Executed Site Handover (Wadhwa Epicenter)
+            </span>
+
+            <!-- 3D Concept Render (Left) -->
+            <div id="ba-before-wrapper" class="absolute inset-0 overflow-hidden" style="width: 50%;">
+              <img 
+                id="ba-before-img"
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85" 
+                alt="Revantage 3D Concept Render" 
+                class="absolute inset-0 w-full h-full object-cover max-w-none"
+              />
+              <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-md bg-obsidian/85 backdrop-blur-md glass-border-brass font-mono text-[10px] uppercase tracking-wider text-brass">
+                ◆ Revantage 3D Concept Render
+              </span>
+            </div>
+
+            <!-- Draggable Brass Handle -->
+            <div id="ba-divider" class="absolute top-0 bottom-0 w-0.5 bg-brass z-20 pointer-events-none" style="left: 50%;">
+              <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-obsidian border-2 border-brass flex items-center justify-center text-brass shadow-2xl">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7l-4 5 4 5m8-10l4 5-4 5" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 05: SELECTED WORKS PORTFOLIO (ALL 13 PROJECTS) ==================== -->
+  <section id="section-05" data-chapter="05" class="chapter-section py-24 lg:py-32 bg-charcoal border-b border-white/[0.12] relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Pill Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-12 border-b border-white/[0.08]">
+        <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-obsidian glass-border-brass">
+          <span class="w-2 h-2 rounded-full bg-brass"></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-brassLight">Selected Works Portfolio</span>
+        </div>
+        <span class="font-mono text-[11px] text-stone uppercase tracking-widest">2,00,000+ Sq. Ft. Delivered</span>
+      </div>
+      
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 reveal">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium text-satvario">
+            Selected Works &amp; <span class="italic text-brass">Turnkey Case Studies</span>
+          </h2>
+          <p class="mt-3 text-stone max-w-xl text-sm sm:text-base">
+            Explore all 13 flagship projects from our 2026 profile. Every photo automatically displays in its true native aspect ratio and natural scale.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs: All, Corporate, Commercial, Healthcare & Education -->
+        <div class="flex flex-wrap items-center gap-2" id="project-filters">
+          <button onclick="filterProjects('All')" data-filter="All" class="filter-btn active px-4 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider bg-brass text-obsidian font-semibold transition">
+            All (<span id="count-all">13</span>)
+          </button>
+          <button onclick="filterProjects('Corporate')" data-filter="Corporate" class="filter-btn px-4 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider bg-panel glass-border text-stone hover:text-satvario transition">
+            Corporate
+          </button>
+          <button onclick="filterProjects('Commercial')" data-filter="Commercial" class="filter-btn px-4 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider bg-panel glass-border text-stone hover:text-satvario transition">
+            Commercial
+          </button>
+          <button onclick="filterProjects('Healthcare & Education')" data-filter="Healthcare & Education" class="filter-btn px-4 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider bg-panel glass-border text-stone hover:text-satvario transition">
+            Healthcare &amp; Education
+          </button>
+          <button onclick="openStudioAdmin('projects')" class="admin-only-trigger hidden px-3.5 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider bg-brass/15 glass-border-brass text-brass hover:bg-brass/25 transition">
+            + Add Project
+          </button>
+        </div>
+      </div>
+
+      <!-- Native Aspect-Ratio Masonry / Adaptive Grid -->
+      <div id="projects-grid" class="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 06: 2026 MUMBAI TURNKEY BUDGET ESTIMATOR ==================== -->
+  <section id="section-06" data-chapter="06" class="chapter-section py-24 lg:py-32 bg-obsidian border-b border-white/[0.12] arch-grid">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Pill Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-12 border-b border-white/[0.08]">
+        <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-charcoal glass-border-brass">
+          <span class="w-2 h-2 rounded-full bg-brass"></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-brassLight">2026 Mumbai Turnkey Budget Estimator</span>
+        </div>
+        <span class="font-mono text-[11px] text-stone uppercase tracking-widest">Instant BOQ Benchmark</span>
+      </div>
+
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <h2 class="font-serif text-3xl sm:text-5xl font-medium text-satvario">
+          Turnkey Budget &amp; <span class="italic text-brass">Timeline Estimator</span>
+        </h2>
+        <p class="mt-3 text-stone text-sm sm:text-base">
+          Calibrated to real 2026 Mumbai turnkey fit-out rates (₹2,200 – ₹7,800/sq. ft.) across 500 to 30,000 sq. ft.
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-charcoal glass-border-brass p-6 sm:p-10 lg:p-12 shadow-2xl reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <!-- Controls -->
+          <div class="lg:col-span-7 space-y-8">
+            <div>
+              <label class="block font-mono text-xs uppercase tracking-wider text-stone mb-3">1. Select Project Typology</label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                <button type="button" onclick="setEstType('corporate')" data-type="corporate" class="est-type-btn py-3 px-2.5 rounded-xl text-xs bg-brass text-obsidian font-semibold transition">
+                  Corporate Office
+                </button>
+                <button type="button" onclick="setEstType('healthcare')" data-type="healthcare" class="est-type-btn py-3 px-2.5 rounded-xl text-xs bg-panel glass-border text-stone hover:text-satvario transition">
+                  R&amp;D Lab / Clinic
+                </button>
+                <button type="button" onclick="setEstType('retail')" data-type="retail" class="est-type-btn py-3 px-2.5 rounded-xl text-xs bg-panel glass-border text-stone hover:text-satvario transition">
+                  Retail / Experience
+                </button>
+                <button type="button" onclick="setEstType('residential')" data-type="residential" class="est-type-btn py-3 px-2.5 rounded-xl text-xs bg-panel glass-border text-stone hover:text-satvario transition">
+                  Bespoke Residence
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-end mb-3">
+                <label for="area-slider" class="font-mono text-xs uppercase tracking-wider text-stone">2. Approximate Carpet Area</label>
+                <div class="font-mono text-xl sm:text-2xl font-semibold text-brass">
+                  <span id="area-value">6,500</span> <span class="text-xs text-stone">SQ. FT.</span>
+                </div>
+              </div>
+              <input id="area-slider" type="range" min="500" max="30000" step="250" value="6500" oninput="updateEstimator()" class="w-full" />
+              <div class="flex justify-between font-mono text-[10px] text-stone mt-2">
+                <span>500 SQ. FT.</span>
+                <span>10,000 SQ. FT.</span>
+                <span>20,000 SQ. FT.</span>
+                <span>30,000 SQ. FT.</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono text-xs uppercase tracking-wider text-stone mb-3">3. Specification &amp; Finish Tier</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" onclick="setEstTier('essential')" data-tier="essential" class="est-tier-btn p-3.5 rounded-xl text-left bg-panel glass-border text-stone hover:text-satvario transition">
+                  <div class="font-semibold text-sm text-satvario">Essential Fit-Out</div>
+                  <div class="font-mono text-[10px] mt-0.5 text-stone">Base ₹2,200 / sq.ft.</div>
+                </button>
+                <button type="button" onclick="setEstTier('executive')" data-tier="executive" class="est-tier-btn p-3.5 rounded-xl text-left bg-brass/15 glass-border-brass text-satvario transition">
+                  <div class="font-semibold text-sm text-brass">Executive Grade</div>
+                  <div class="font-mono text-[10px] mt-0.5 text-brassLight">Base ₹3,600 / sq.ft.</div>
+                </button>
+                <button type="button" onclick="setEstTier('luxury')" data-tier="luxury" class="est-tier-btn p-3.5 rounded-xl text-left bg-panel glass-border text-stone hover:text-satvario transition">
+                  <div class="font-semibold text-sm text-satvario">Flagship Luxury</div>
+                  <div class="font-mono text-[10px] mt-0.5 text-stone">Base ₹5,900 / sq.ft.</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output Summary Card -->
+          <div class="lg:col-span-5 rounded-2xl bg-obsidian glass-border p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-[11px] uppercase tracking-widest text-brass mb-2">Estimated Turnkey Investment</div>
+              <div id="est-budget" class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-satvario leading-tight">
+                ₹2.34 Cr – ₹2.69 Cr
+              </div>
+              <p class="font-mono text-[11px] text-stone mt-2.5 leading-relaxed">
+                *Includes space planning, 3D visuals, modular workstations, civil, acoustic partitions &amp; MEP execution per 2026 Mumbai benchmarks.
+              </p>
+
+              <div class="mt-6 pt-6 border-t border-white/[0.09] grid grid-cols-2 gap-4">
+                <div>
+                  <div class="font-mono text-[10px] uppercase text-stone">Est. Execution</div>
+                  <div id="est-timeline" class="font-mono text-lg font-medium text-satvario mt-0.5">8 – 10 Weeks</div>
+                </div>
+                <div>
+                  <div class="font-mono text-[10px] uppercase text-stone">Effective Rate</div>
+                  <div id="est-rate-basis" class="font-mono text-sm font-medium text-brass mt-1">₹3,600 / sq.ft.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-7 space-y-2.5">
+              <a id="est-whatsapp-cta" href="https://wa.me/919867772262" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-semibold text-xs uppercase tracking-wider transition">
+                <span>Send Estimate on WhatsApp</span>
+              </a>
+              <a id="est-email-cta" href="mailto:info@xtenddesignstudio.com" class="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-panel hover:bg-panel/80 glass-border text-satvario font-mono text-xs transition">
+                <span>Request Itemized BOQ via Email</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 07: CLIENT FEEDBACK, FAQS & DIRECT INQUIRY ==================== -->
+  <section id="section-07" data-chapter="07" class="chapter-section py-24 lg:py-32 bg-charcoal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Pill Header -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-14 border-b border-white/[0.08]">
+        <div class="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-obsidian glass-border-brass">
+          <span class="w-2 h-2 rounded-full bg-brass"></span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-brassLight">Client Feedback, FAQs &amp; Direct Inquiry</span>
+        </div>
+        <span class="font-mono text-[11px] text-stone uppercase tracking-widest">Mumbai Studio Desk</span>
+      </div>
+      
+      <!-- Client Feedback -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium text-satvario">
+            Endorsed by Corporate, <span class="italic text-brass">Healthcare &amp; Enterprise Partners.</span>
+          </h2>
+        </div>
+        <button onclick="openStudioAdmin('socialproof')" class="admin-only-trigger hidden self-start sm:self-auto px-4 py-2.5 rounded-lg bg-panel glass-border text-xs font-mono text-brass hover:border-brass/50 transition">
+          + Add Review / FAQ
+        </button>
+      </div>
+
+      <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-24">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+      <!-- Interactive FAQ Accordion -->
+      <div id="faq" class="max-w-4xl mx-auto pt-12 pb-20 border-t border-white/[0.09] reveal">
+        <div class="mb-10">
+          <div class="font-mono text-xs uppercase tracking-[0.25em] text-brass mb-2">Frequently Asked Questions</div>
+          <h3 class="font-serif text-3xl sm:text-4xl font-medium text-satvario">
+            Turnkey Execution, BOQs &amp; <span class="italic text-brass">MEP Governance.</span>
+          </h3>
+        </div>
+        <div id="faq-list" class="space-y-4">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Direct Inquiry & Studio Address -->
+      <div id="contact" class="pt-20 border-t border-white/[0.09]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          <!-- Left Direct Studio Details (Email + WhatsApp Button, No Raw Phone Number) -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <div>
+              <div class="font-mono text-xs uppercase tracking-[0.25em] text-brass mb-3">Reach Out Today</div>
+              <h2 class="font-serif text-3xl sm:text-5xl font-medium text-satvario leading-tight">
+                Initiate Your Next <span class="italic text-brass">Turnkey Project.</span>
+              </h2>
+              <p class="mt-4 text-stone text-sm sm:text-base leading-relaxed">
+                Connect directly with Akshay Parmar, Shital Jawlekar, and our Mumbai execution desk for bare-shell audits, 3D concept proposals, or turnkey BOQ consultations.
+              </p>
+            </div>
+
+            <div class="space-y-3.5 pt-2">
+              <!-- Official Email -->
+              <a id="contact-email-card" href="mailto:info@xtenddesignstudio.com" class="flex items-center gap-4 p-4 rounded-xl bg-obsidian glass-border-brass hover:bg-panel transition">
+                <div class="w-11 h-11 rounded-lg bg-brass/15 text-brass flex items-center justify-center font-mono text-xs font-semibold">MAIL</div>
+                <div>
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-stone">Official Studio Email</div>
+                  <div id="contact-email-display" class="text-sm sm:text-base font-semibold text-satvario">info@xtenddesignstudio.com</div>
+                </div>
+              </a>
+
+              <!-- Direct WhatsApp Button (Protects Personal Phone Number) -->
+              <a id="contact-wa-card" href="https://wa.me/919867772262?text=Hello%20Xtend%20Design%20Studio%2C%20I%20would%20like%20to%20schedule%20a%20consultation." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-4 p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 hover:bg-emerald-500/25 transition">
+                <div class="flex items-center gap-4">
+                  <div class="w-11 h-11 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-mono text-xs font-semibold">WA</div>
+                  <div>
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-emerald-300/80">Instant Studio Desk</div>
+                    <div class="text-sm sm:text-base font-semibold text-satvario">Chat on WhatsApp</div>
+                  </div>
+                </div>
+                <span class="font-mono text-xs text-emerald-300">Open Chat ↗</span>
+              </a>
+
+              <!-- Studio Address -->
+              <div class="flex items-start gap-4 p-4 rounded-xl bg-obsidian glass-border">
+                <div class="w-11 h-11 rounded-lg bg-panel text-brass flex items-center justify-center font-mono text-xs font-semibold shrink-0">HQ</div>
+                <div>
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-stone">Mumbai Studio Address</div>
+                  <div id="contact-address-display" class="text-xs sm:text-sm font-medium text-satvario mt-0.5 leading-relaxed">
+                    Unit No. 27, Ground Floor, Topiwala Center, Jawahar Nagar, Goregaon W, Mumbai - 400104
+                  </div>
+                </div>
+              </div>
+
+              <!-- LinkedIn & Instagram Connectors -->
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <a id="contact-linkedin-btn" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 p-3.5 rounded-xl bg-obsidian glass-border hover:border-brass/50 text-xs font-mono text-satvario transition">
+                  <span>LinkedIn</span>
+                  <span class="text-brass">↗</span>
+                </a>
+                <a id="contact-instagram-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 p-3.5 rounded-xl bg-obsidian glass-border hover:border-brass/50 text-xs font-mono text-satvario transition">
+                  <span>Instagram</span>
+                  <span class="text-brass">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Project Inquiry Form -->
+          <form onsubmit="handleLeadSubmit(event)" class="lg:col-span-7 p-6 sm:p-10 rounded-3xl bg-obsidian glass-border-brass space-y-5 reveal">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">Your Name *</label>
+                <input type="text" id="lead-name" required placeholder="e.g., Rohan Mehta" class="w-full px-4 py-3.5 rounded-xl bg-charcoal glass-border text-satvario text-sm focus:outline-none focus:border-brass" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">Company / Contact *</label>
+                <input type="text" id="lead-contact" required placeholder="Company Name / Email or Phone" class="w-full px-4 py-3.5 rounded-xl bg-charcoal glass-border text-satvario text-sm focus:outline-none focus:border-brass" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div>
+                <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">Project Category</label>
+                <select id="lead-type" class="w-full px-4 py-3.5 rounded-xl bg-charcoal glass-border text-satvario text-sm focus:outline-none focus:border-brass">
+                  <option value="Corporate Office Fit-Out">Corporate Office</option>
+                  <option value="Healthcare / R&D Lab">Healthcare / R&amp;D Lab</option>
+                  <option value="Education / Retail">Education / Retail</option>
+                  <option value="3D Visualization & Concept">Concept &amp; 3D Visuals</option>
+                  <option value="Bespoke Residence">Bespoke Residence</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">Site Location</label>
+                <input type="text" id="lead-location" placeholder="e.g., Andheri / BKC / Chembur" class="w-full px-4 py-3.5 rounded-xl bg-charcoal glass-border text-satvario text-sm focus:outline-none focus:border-brass" />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">Carpet Area (Sq. Ft.)</label>
+                <input type="text" id="lead-area" placeholder="e.g., 5,000 sq. ft." class="w-full px-4 py-3.5 rounded-xl bg-charcoal glass-border text-satvario text-sm focus:outline-none focus:border-brass" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono text-[11px] uppercase tracking-wider text-stone mb-2">Scope &amp; Timeline Brief</label>
+              <textarea id="lead-notes" rows="3" placeholder="Share bare-shell status, workstation count, lab/clinic needs, or target handover date..." class="w-full px-4 py-3.5 rounded-xl bg-charcoal glass-border text-satvario text-sm focus:outline-none focus:border-brass"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <button type="submit" class="py-4 px-5 rounded-xl bg-brass hover:bg-brassLight text-obsidian font-semibold text-xs uppercase tracking-widest transition shadow-lg shadow-brass/10">
+                Send via Email (info@)
+              </button>
+              <button type="button" onclick="submitLeadToWhatsApp()" class="py-4 px-5 rounded-xl bg-panel hover:bg-panel/80 glass-border text-satvario font-mono text-xs uppercase tracking-wider transition">
+                Send via WhatsApp →
+              </button>
+            </div>
+
+            <div id="form-feedback" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono text-center">
+              Inquiry prepared! Opening your mail/WhatsApp client to connect with Xtend Design Studio...
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-obsidian border-t border-white/[0.09] py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/[0.09]">
+        <div>
+          <div class="font-sans text-lg sm:text-xl font-bold tracking-[0.2em] text-satvario uppercase">
+            XTEND DESIGN STUDIO
+          </div>
+          <p class="font-mono text-xs text-stone mt-1.5">
+            Interior Turnkey Work • Unit No. 27, Ground Floor, Topiwala Center, Jawahar Nagar, Goregaon W, Mumbai - 400104
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+          <a id="footer-email" href="mailto:info@xtenddesignstudio.com" class="px-4 py-2 rounded-lg bg-charcoal glass-border text-satvario hover:border-brass transition">
+            info@xtenddesignstudio.com
+          </a>
+          <a id="footer-wa" href="https://wa.me/919867772262" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25 transition">
+            Chat on WhatsApp ↗
+          </a>
+          <a id="footer-linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-charcoal glass-border text-brass hover:bg-panel transition">
+            LinkedIn ↗
+          </a>
+          <a id="footer-instagram" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-charcoal glass-border text-brass hover:bg-panel transition">
+            Instagram ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-stone">
+        <div>© 2021–2026 Xtend Design Studio (www.xtenddesignstudio.com). All rights reserved.</div>
+        <div class="flex items-center gap-6">
+          <a href="#section-05" class="hover:text-brass transition">All 13 Projects</a>
+          <a href="#section-06" class="hover:text-brass transition">2026 BOQ Estimator</a>
+          <button onclick="openStudioAdmin()" class="text-stone/40 hover:text-brass transition" title="Authorized Principal Login">Principal Access</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PRIVATE PRINCIPAL ACCESS LOGIN MODAL ==================== -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/92 backdrop-blur-xl">
+    <div class="w-full max-w-md rounded-3xl bg-charcoal glass-border-brass p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="font-mono text-[10px] uppercase tracking-widest text-brass">● Restricted Studio Access</div>
+          <h3 class="font-serif text-2xl text-satvario mt-0.5">Principal Authentication</h3>
+        </div>
+        <button onclick="closeAdminLoginModal()" class="w-9 h-9 rounded-full bg-panel text-stone hover:text-satvario font-mono text-xs">✕</button>
+      </div>
+
+      <p class="text-xs text-stone leading-relaxed">
+        Enter your private Studio Admin Passcode to unlock visual editing, portfolio uploads, and live site publishing.
+      </p>
+
+      <form onsubmit="verifyAdminPasscode(event)" class="space-y-4">
+        <div>
+          <label class="block font-mono text-[10px] uppercase tracking-wider text-stone mb-1.5">Studio Passcode</label>
+          <input type="password" id="admin-passcode-input" required placeholder="Enter studio passcode..." class="w-full px-4 py-3 rounded-xl bg-obsidian glass-border text-satvario text-sm font-mono focus:outline-none focus:border-brass" />
+        </div>
+        <div id="admin-login-error" class="hidden text-xs font-mono text-red-400">
+          Incorrect passcode. Access denied.
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-brass hover:bg-brassLight text-obsidian font-semibold text-xs uppercase tracking-widest transition">
+          Unlock Studio Admin
+        </button>
+      </form>
+      <div class="font-mono text-[10px] text-stone/70 text-center">
+        Default Passcode: <span class="text-brassLight">XTEND2026</span> (You can change this inside Admin)
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CASE STUDY LIGHTBOX MODAL (NATIVE ASPECT RATIO) ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/92 backdrop-blur-xl">
+    <div class="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl bg-charcoal glass-border-brass shadow-2xl">
+      <button onclick="closeProjectModal()" class="sticky top-4 float-right mr-4 mt-4 z-20 w-10 h-10 rounded-full bg-obsidian/90 glass-border text-satvario hover:text-brass flex items-center justify-center font-mono">
+        ✕
+      </button>
+      <div id="modal-body" class="clear-both"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LIVE STUDIO ADMIN / CMS DRAWER ==================== -->
+  <div id="admin-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-charcoal border-l border-brass/35 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-white/[0.09] flex items-center justify-between bg-obsidian">
+      <div>
+        <div class="font-mono text-[10px] uppercase tracking-widest text-emerald-400">● Authenticated Principal Session</div>
+        <h3 class="font-serif text-2xl text-satvario mt-0.5">Xtend Studio Admin</h3>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="downloadUpdatedSiteHTML()" class="px-2.5 py-1.5 rounded bg-emerald-500/20 border border-emerald-500/40 text-[10px] font-mono text-emerald-300 hover:bg-emerald-500/30" title="Download updated index.html with all your changes baked in for all visitors">Publish HTML</button>
+        <button onclick="lockStudioAdmin()" class="px-2.5 py-1.5 rounded bg-panel text-[10px] font-mono text-stone hover:text-brass" title="Lock & Hide Admin Controls">Lock</button>
+        <button onclick="toggleAdminDrawer()" class="p-2 rounded-lg bg-panel text-stone hover:text-satvario">✕</button>
+      </div>
+    </div>
+
+    <!-- Admin Tabs -->
+    <div class="grid grid-cols-5 border-b border-white/[0.09] bg-obsidian/60 font-mono text-[10px]">
+      <button onclick="switchAdminTab('general')" data-tab="general" class="admin-tab-btn py-3 text-brass border-b-2 border-brass">Hero</button>
+      <button onclick="switchAdminTab('showcase')" data-tab="showcase" class="admin-tab-btn py-3 text-stone hover:text-satvario">Spotlight</button>
+      <button onclick="switchAdminTab('comparison')" data-tab="comparison" class="admin-tab-btn py-3 text-stone hover:text-satvario">3D Slider</button>
+      <button onclick="switchAdminTab('projects')" data-tab="projects" class="admin-tab-btn py-3 text-stone hover:text-satvario">+ Projects</button>
+      <button onclick="switchAdminTab('socialproof')" data-tab="socialproof" class="admin-tab-btn py-3 text-stone hover:text-satvario">Logos/FAQ</button>
+    </div>
+
+    <!-- Admin Content Panels -->
+    <div class="p-6 overflow-y-auto flex-1 space-y-6">
+      
+      <!-- TAB 1: HERO, LOGO MONOGRAM, CONTACT & SOCIAL -->
+      <div id="admin-panel-general" class="admin-panel space-y-4">
+        <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
+          <div class="font-mono text-[11px] uppercase text-emerald-300">How Live Publishing Works</div>
+          <p class="text-[11px] text-stone leading-relaxed">
+            Public visitors never see any edit buttons. Any edits you make here save to your browser preview first—click <strong class="text-satvario">Publish HTML</strong> at the top right to download your updated <code class="text-brass">index.html</code> file and replace it on your host so every visitor sees your changes permanently.
+          </p>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-obsidian glass-border-brass space-y-2.5">
+          <div class="font-mono text-xs uppercase text-brass">Security: Change Studio Passcode</div>
+          <div class="flex gap-2">
+            <input type="text" id="admin-new-passcode" placeholder="New Studio Passcode..." class="flex-1 px-3 py-2 rounded-lg bg-charcoal glass-border text-satvario text-xs font-mono" />
+            <button type="button" onclick="changeAdminPasscode()" class="px-3.5 py-2 rounded-lg bg-brass text-obsidian font-semibold text-xs">Update</button>
+          </div>
+          <div id="passcode-updated-msg" class="hidden font-mono text-[10px] text-emerald-400">Passcode updated! Remember to click Publish HTML to make it permanent.</div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-obsidian glass-border-brass space-y-3">
+          <div class="font-mono text-xs uppercase text-brass">Logo Emblem &amp; Monogram Customization</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <span class="font-mono text-[10px] text-stone">Monogram Letters (Leave blank for SVG)</span>
+              <input type="text" id="admin-monogram-input" maxlength="4" placeholder="e.g., X or XDS" oninput="updateGeneralSettings()" class="w-full mt-1 px-3 py-2 rounded-lg bg-charcoal glass-border text-satvario text-xs uppercase" />
+            </div>
+            <div>
+              <span class="font-mono text-[10px] text-stone">Or Upload Logo Image</span>
+              <input type="file" accept="image/*" onchange="handleSingleImageUpload(event, 'customLogo')" class="block w-full mt-1 text-[10px] text-stone file:mr-2 file:py-1.5 file:px-2.5 file:rounded file:border-0 file:bg-brass file:text-obsidian file:font-semibold" />
+            </div>
+          </div>
+          <button type="button" onclick="clearCustomLogo()" class="font-mono text-[10px] text-stone hover:text-brass underline">Reset to Architectural SVG Emblem</button>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-obsidian glass-border-brass space-y-3">
+          <div class="font-mono text-xs uppercase text-brass">3D CAD Viewport Model (Editable Anytime)</div>
+          <div>
+            <span class="font-mono text-[10px] text-stone">Select 3D CAD Architectural Layout</span>
+            <select id="admin-cad-preset" onchange="updateCadPreset()" class="w-full mt-1 px-3 py-2 rounded-lg bg-charcoal glass-border text-satvario text-xs">
+              <option value="corporate">01. Corporate Floorplate (Cabins, Boardroom &amp; Bays)</option>
+              <option value="executive">02. Executive Suite &amp; Lounge Pavilion</option>
+              <option value="studio">03. Open Design Studio &amp; Collaboration Hub</option>
+            </select>
+          </div>
+          <div>
+            <span class="font-mono text-[10px] text-stone">Or Replace 3D Viewport with Custom Render / Image</span>
+            <input type="file" accept="image/*" onchange="handleSingleImageUpload(event, 'custom3dImg')" class="block w-full mt-1 text-[10px] text-stone file:mr-2 file:py-1.5 file:px-2.5 file:rounded file:border-0 file:bg-panel file:text-brass file:font-semibold" />
+          </div>
+          <button type="button" onclick="reset3dViewport()" class="font-mono text-[10px] text-stone hover:text-brass underline">Restore Interactive 3D CAD Wireframe</button>
+        </div>
+
+        <div>
+          <label class="block font-mono text-xs uppercase text-brass mb-1.5">Replace Hero Background Image</label>
+          <input type="file" accept="image/*" onchange="handleSingleImageUpload(event, 'heroBg')" class="block w-full text-xs text-stone file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-brass file:text-obsidian file:font-semibold" />
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] text-stone mb-1">Hero Headline</label>
+          <input type="text" id="admin-headline-input" oninput="updateGeneralSettings()" class="w-full px-3.5 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] text-stone mb-1">Hero Subheadline</label>
+          <textarea id="admin-subheadline-input" rows="3" oninput="updateGeneralSettings()" class="w-full px-3.5 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <span class="font-mono text-[10px] text-stone">Official Email</span>
+            <input type="email" id="admin-email-input" oninput="updateGeneralSettings()" class="w-full mt-1 px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          </div>
+          <div>
+            <span class="font-mono text-[10px] text-stone">WhatsApp Routing Number (Hidden)</span>
+            <input type="text" id="admin-phone-input" oninput="updateGeneralSettings()" class="w-full mt-1 px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          </div>
+        </div>
+
+        <div>
+          <span class="font-mono text-[10px] text-stone">Studio Address</span>
+          <input type="text" id="admin-address-input" oninput="updateGeneralSettings()" class="w-full mt-1 px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <span class="font-mono text-[10px] text-stone">LinkedIn URL</span>
+            <input type="url" id="admin-linkedin-input" oninput="updateGeneralSettings()" class="w-full mt-1 px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          </div>
+          <div>
+            <span class="font-mono text-[10px] text-stone">Instagram URL</span>
+            <input type="url" id="admin-instagram-input" oninput="updateGeneralSettings()" class="w-full mt-1 px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          </div>
+        </div>
+        <div class="pt-3 border-t border-white/[0.09] flex items-center justify-between gap-3">
+          <div class="flex-1">
+            <label class="block font-mono text-[10px] text-stone mb-1.5">Import Saved JSON Backup</label>
+            <input type="file" accept=".json" onchange="importSiteJSON(event)" class="block w-full text-xs text-stone file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-panel file:text-brass" />
+          </div>
+          <div class="flex flex-col gap-1.5 pt-4">
+            <button type="button" onclick="exportSiteJSON()" class="px-2.5 py-1.5 rounded bg-brass/15 text-[10px] font-mono text-brass hover:bg-brass/25">Export JSON</button>
+            <button type="button" onclick="resetAllSiteData()" class="px-2.5 py-1.5 rounded bg-panel text-[10px] font-mono text-stone hover:text-red-400">Reset Defaults</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: FLAGSHIP SPOTLIGHT -->
+      <div id="admin-panel-showcase" class="admin-panel hidden space-y-4">
+        <div class="font-mono text-xs uppercase text-brass">Edit Flagship Spotlight Card</div>
+        
+        <div>
+          <label class="block font-mono text-[10px] text-stone mb-1">Upload New Spotlight Photo</label>
+          <input type="file" accept="image/*" onchange="handleSingleImageUpload(event, 'showcaseImg')" class="block w-full text-xs text-stone file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-brass file:text-obsidian file:font-semibold" />
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] text-stone mb-1">Project / Client Title</label>
+          <input type="text" id="sc-title-input" oninput="updateShowcaseLive()" class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-mono text-[10px] text-stone mb-1">Category</label>
+            <input type="text" id="sc-cat-input" oninput="updateShowcaseLive()" class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] text-stone mb-1">Location</label>
+            <input type="text" id="sc-loc-input" oninput="updateShowcaseLive()" class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-mono text-[10px] text-stone mb-1">Carpet Area</label>
+            <input type="text" id="sc-area-input" oninput="updateShowcaseLive()" class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] text-stone mb-1">Delivery Type</label>
+            <input type="text" id="sc-time-input" oninput="updateShowcaseLive()" class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-mono text-[10px] text-stone mb-1">Scope Spec</label>
+            <input type="text" id="sc-scope-input" oninput="updateShowcaseLive()" class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          </div>
+          <div>
+            <label class="block font-mono text-[10px] text-stone mb-1">Key Zones</label>
+            <input type="text" id="sc-mat-input" oninput="updateShowcaseLive()" class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-[10px] text-stone mb-1">About The Client &amp; Mandate</label>
+          <textarea id="sc-client-input" rows="4" oninput="updateShowcaseLive()" class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs"></textarea>
+        </div>
+      </div>
+
+      <!-- TAB 3: RENDER-TO-REALITY COMPARISON SLIDER IMAGES -->
+      <div id="admin-panel-comparison" class="admin-panel hidden space-y-5">
+        <div class="font-mono text-xs uppercase text-brass">Revantage 3D vs. Handover Slider</div>
+        <p class="text-xs text-stone">Upload your actual Revantage 3D render (Page 6) and Executed Site Handover photo (Page 7) directly here.</p>
+        <div>
+          <label class="block font-mono text-[10px] text-stone mb-1">Upload 3D Concept Render (Left Image)</label>
+          <input type="file" accept="image/*" onchange="handleSingleImageUpload(event, 'baBefore')" class="block w-full text-xs text-stone file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-brass file:text-obsidian file:font-semibold" />
+        </div>
+        <div>
+          <label class="block font-mono text-[10px] text-stone mb-1">Upload Executed Site Photo (Right Image)</label>
+          <input type="file" accept="image/*" onchange="handleSingleImageUpload(event, 'baAfter')" class="block w-full text-xs text-stone file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-panel file:text-brass file:font-semibold" />
+        </div>
+      </div>
+
+      <!-- TAB 4: ADD / MANAGE PROJECTS (NATIVE ASPECT RATIO AUTO-SCALE) -->
+      <div id="admin-panel-projects" class="admin-panel hidden space-y-5">
+        <form onsubmit="addMultiPhotoProject(event)" class="space-y-3">
+          <div class="font-mono text-xs uppercase text-brass">Add New Multi-Photo Project</div>
+          <p class="font-mono text-[10px] text-stone">Uploaded landscape, portrait, or square photos automatically display in their exact native scale without cropping.</p>
+          
+          <input type="text" id="np-title" required placeholder="Project / Client Title" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          
+          <div class="grid grid-cols-2 gap-2.5">
+            <select id="np-category" class="px-3 py-2.5 rounded-lg bg-obsidian glass-border text-satvario text-xs">
+              <option value="Corporate">Corporate</option>
+              <option value="Commercial">Commercial</option>
+              <option value="Healthcare & Education">Healthcare &amp; Education</option>
+            </select>
+            <input type="text" id="np-area" required placeholder="Area (e.g., 8,500 Sq. Ft.)" class="px-3.5 py-2.5 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          </div>
+
+          <input type="text" id="np-location" required placeholder="Location (e.g., Andheri East, Mumbai)" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+
+          <div>
+            <label class="block font-mono text-[10px] text-stone mb-1">Upload Multiple Project Photos (Any Orientation)</label>
+            <input type="file" id="np-files" accept="image/*" multiple class="block w-full text-xs text-stone file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-brass file:text-obsidian file:font-semibold" />
+          </div>
+
+          <textarea id="np-summary" rows="2" required placeholder="Specifications, scope & client context..." class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian glass-border text-satvario text-xs"></textarea>
+
+          <button type="submit" class="w-full py-3 rounded-xl bg-brass hover:bg-brassLight text-obsidian font-semibold text-xs uppercase tracking-wider transition">
+            + Publish Project to Portfolio
+          </button>
+        </form>
+
+        <!-- Manage Published Projects -->
+        <div class="pt-4 border-t border-white/[0.09]">
+          <div class="font-mono text-[11px] uppercase text-stone mb-2.5">Published Projects (<span id="admin-proj-count">13</span>)</div>
+          <div id="admin-project-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: CLIENT LOGOS, FEEDBACK & FAQS -->
+      <div id="admin-panel-socialproof" class="admin-panel hidden space-y-6">
+        <form onsubmit="addClientLogo(event)" class="space-y-2.5">
+          <div class="font-mono text-xs uppercase text-brass">1. Add Collaborator / Client Logo</div>
+          <input type="text" id="logo-name-input" required placeholder="Company Name (e.g., Tata / Reliance)" class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          <input type="file" id="logo-file-input" accept="image/*" class="block w-full text-xs text-stone file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-panel file:text-brass" />
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-brass text-obsidian font-semibold text-xs uppercase">Add to Collaborators Slider</button>
+        </form>
+
+        <form onsubmit="addClientReview(event)" class="space-y-2.5 pt-4 border-t border-white/[0.09]">
+          <div class="font-mono text-xs uppercase text-brass">2. Add Client Feedback</div>
+          <input type="text" id="rev-author" required placeholder="Client Name & Designation" class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          <input type="text" id="rev-project" required placeholder="Project Name & Sq. Ft." class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          <textarea id="rev-quote" rows="2" required placeholder="Client testimonial quote..." class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-panel glass-border-brass text-brass font-mono text-xs uppercase">Publish Review</button>
+        </form>
+
+        <form onsubmit="addFaqItem(event)" class="space-y-2.5 pt-4 border-t border-white/[0.09]">
+          <div class="font-mono text-xs uppercase text-brass">3. Add FAQ Item</div>
+          <input type="text" id="faq-q" required placeholder="Question..." class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
+          <textarea id="faq-a" rows="2" required placeholder="Answer..." class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs"></textarea>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-panel glass-border-brass text-brass font-mono text-xs uppercase">Add FAQ</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC & PRE-LOADED PROFILE DATA ==================== -->
+  <script>
+    // Complete real dataset extracted from XTEND PROFILE_2026.pdf
+    const defaultStudioState = {
+      adminPasscode: "XTEND2026",
+      customLogoImg: "",
+      monogramLetters: "",
+      cadPreset: "corporate",
+      custom3dImg: "",
+      heroBg: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=2000&q=85",
+      headlineLine1: "Architectural Precision.",
+      headlineLine2: "Turnkey Execution.",
+      subheadline: "Delivering 2,00,000+ sq. ft. of high-performing corporate workspaces, R&D labs, healthcare clinics, and bespoke commercial interiors across Mumbai.",
+      email: "info@xtenddesignstudio.com",
+      whatsappDigits: "919867772262",
+      address: "Unit No. 27, Ground Floor, Topiwala Center, Jawahar Nagar, Goregaon W, Mumbai - 400104",
+      linkedin: "https://www.linkedin.com",
+      instagram: "https://www.instagram.com",
+      baBeforeImg: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85",
+      baAfterImg: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=85",
+      showcase: {
+        img: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85",
+        category: "Corporate",
+        title: "Golden Source",
+        location: "Sakinaka Raiskaran, Andheri",
+        area: "25,000 Sq. Ft.",
+        timeline: "Turnkey Fit-Out",
+        scope: "Workstations & Lounges",
+        material: "Reception, Cafeteria & Pods",
+        clientAbout: "Executed for enterprise financial software leader GoldenSource at Sakinaka Raiskaran, this 25,000 sq. ft. corporate campus features a hexagonal geometric feature reception, high-capacity ergonomic workstation bays, collaborative townhall cafeteria, and acoustic breakout lounges delivered under turnkey accountability."
+      },
+      clientLogos: [
+        { name: "Edelweiss", img: "" },
+        { name: "GoldenSource", img: "" },
+        { name: "Rajasthan Royals", img: "" },
+        { name: "Metropolis", img: "" },
+        { name: "Eager Beavers", img: "" },
+        { name: "Lockton", img: "" },
+        { name: "SS&C", img: "" },
+        { name: "Merisis", img: "" },
+        { name: "Bureau Veritas", img: "" },
+        { name: "Elevate K-12", img: "" },
+        { name: "Fearnleys", img: "" },
+        { name: "Cosmos", img: "" },
+        { name: "Omega Shipping", img: "" },
+        { name: "National Realty", img: "" },
+        { name: "Thrius Pharma Expertize", img: "" },
+        { name: "ISKCON", img: "" },
+        { name: "Ascent", img: "" },
+        { name: "Prama Hikvision", img: "" },
+        { name: "Progility", img: "" },
+        { name: "Work Square", img: "" },
+        { name: "InCred", img: "" },
+        { name: "Revantage Advisory & Realtors LLP", img: "" },
+        { name: "CareEdge Ratings", img: "" },
+        { name: "Natural", img: "" },
+        { name: "Knight Fintech", img: "" },
+        { name: "Shalina Healthcare", img: "" },
+        { name: "Choksey Chemicals", img: "" },
+        { name: "Sealed Air", img: "" }
+      ],
+      projects: [
+        {
+          id: 1,
+          title: "Golden Source",
+          category: "Corporate",
+          location: "Sakinaka Raiskaran, Andheri",
+          area: "25,000 Sq. Ft.",
+          scope: "Turnkey Corporate Fit-Out, Modular Workstations, Cafeteria & Executive Lounges",
+          clientAbout: "Global enterprise financial software provider requiring a 25,000 sq. ft. flagship Mumbai operations center with branded hexagonal architectural detailing, townhall cafeteria, and ergonomic seating.",
+          materials: ["Hexagonal Geometric Wall", "Satvario Marble Reception", "Modular Workstations", "Acoustic Baffle Ceiling"],
+          summary: "Turnkey Corporate Fit-Out, Modular Workstations, Cafeteria & Executive Lounges spanning 25,000 sq. ft. at Sakinaka Raiskaran.",
+          images: [
+            { url: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80", caption: "Main Workstation Floor & Collaborative Zones" },
+            { url: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80", caption: "Executive Reception & Geometric Feature Wall" },
+            { url: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80", caption: "Breakout Lounge Vertical Detail" }
+          ]
+        },
+        {
+          id: 2,
+          title: "K-12 Elevate",
+          category: "Corporate",
+          location: "Sahar Plaza Windfall, Andheri",
+          area: "13,000 Sq. Ft.",
+          scope: "Corporate Headquarters, Acoustic Glass Cabins, Boardroom & Collaborative Zones",
+          clientAbout: "Leading education management organization needing a bright, high-capacity headquarters in Andheri East with vibrant acoustic zoning and a large executive boardroom.",
+          materials: ["Double-Glazed Acoustic Cabins", "Brand Color Acoustic Carpets", "Custom Modular Desks", "Linear Grid Lighting"],
+          summary: "Corporate Headquarters, Acoustic Glass Cabins, Boardroom & Collaborative Zones across 13,000 sq. ft. at Sahar Plaza Windfall.",
+          images: [
+            { url: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80", caption: "Open Workstation Bay & Brand Accent Columns" },
+            { url: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80", caption: "24-Seater Glass-Enclosed Executive Boardroom" }
+          ]
+        },
+        {
+          id: 3,
+          title: "Bureau Veritas",
+          category: "Corporate",
+          location: "Andheri MIDC, Mumbai",
+          area: "12,000 Sq. Ft.",
+          scope: "Enterprise Operations Floor, Custom Reception, Executive Boardrooms & MEP",
+          clientAbout: "Global testing, inspection, and certification leader requiring an enterprise-grade 12,000 sq. ft. operations hub with sculpted reception desk and high-density workstation bays.",
+          materials: ["Sculpted Corian Reception", "3D Crimson Acoustic Panels", "High-Density Modular Bays", "Ducted HVAC & MEP"],
+          summary: "Enterprise Operations Floor, Custom Reception, Executive Boardrooms & MEP delivered turnkey at Andheri MIDC.",
+          images: [
+            { url: "https://images.unsplash.com/photo-1604328698692-f76ea9498e76?auto=format&fit=crop&w=1200&q=80", caption: "Enterprise Operations Floorplate & Workstations" },
+            { url: "https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1200&q=80", caption: "Executive Conference & Briefing Suite" }
+          ]
+        },
+        {
+          id: 4,
+          title: "Shalina Healthcare",
+          category: "Corporate",
+          location: "Time Square, Andheri East",
+          area: "10,000 Sq. Ft.",
+          scope: "Corporate Office Design, Hexagonal Collaborative Pods, Townhall & Executive Suites",
+          clientAbout: "International pharmaceutical and healthcare enterprise looking for a modern, biophilic headquarters at Time Square featuring custom hexagonal workstation clusters and global time-zone lounge.",
+          materials: ["Custom Hexagonal Pods", "Biophilic Ceiling Planters", "World Map Feature Wall", "Executive Suites"],
+          summary: "Corporate Office Design, Hexagonal Collaborative Pods, Townhall & Executive Suites across 10,000 sq. ft. at Time Square.",
+          images: [
+            { url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80", caption: "Collaborative Townhall & Lounge Zone" },
+            { url: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80", caption: "Executive Suite & Glazed Partitioning" }
+          ]
+        },
+        {
+          id: 5,
+          title: "Concept Work for Binory",
+          category: "Commercial",
+          location: "Navi Mumbai",
+          area: "4,000 Sq. Ft.",
+          scope: "Spatial Concept, 3D Visualization, Acoustic Baffle Ceilings & Agile Breakout Zones",
+          clientAbout: "Comprehensive spatial design and 3D visualization mandate for Binory in Navi Mumbai featuring hexagonal suspended LED lighting, acoustic ceiling baffles, and vibrant breakout lounges.",
+          materials: ["Suspended Hexagonal LEDs", "Acoustic Baffle Ceilings", "Custom Wall Graphics", "Modular Agile Desks"],
+          summary: "Spatial Concept, 3D Visualization, Acoustic Baffle Ceilings & Agile Breakout Zones crafted for Binory in Navi Mumbai.",
+          images: [
+            { url: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=80", caption: "3D Visualization — Open Workstation & Hex Lighting" },
+            { url: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80", caption: "3D Visualization — Executive Cabin & Breakout Lounge" }
+          ]
+        },
+        {
+          id: 6,
+          title: "Eager Beaver Preschool",
+          category: "Healthcare & Education",
+          location: "Andheri Chakala, Mumbai",
+          area: "4,000 Sq. Ft.",
+          scope: "Child-Safe Turnkey Build, Custom Play Zones, Acoustic Wall Padding & Thematic Ceilings",
+          clientAbout: "Early-childhood learning center engineered with non-toxic finishes, impact-absorbing cushioned wall paneling, rounded edge cabinetry, and playful multi-color acoustic ceilings.",
+          materials: ["Cushioned Impact Wall Panels", "Anti-Skid Cushioned Flooring", "Thematic Coffered Ceilings", "Rounded-Edge Storage"],
+          summary: "Child-Safe Turnkey Build, Custom Play Zones, Acoustic Wall Padding & Thematic Ceilings at Andheri Chakala.",
+          images: [
+            { url: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80", caption: "Activity & Play Zone with Cushioned Safety Walls" },
+            { url: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1200&q=80", caption: "Thematic Classroom & Arched Cubby Storage" }
+          ]
+        },
+        {
+          id: 7,
+          title: "Sealed Air",
+          category: "Healthcare & Education",
+          location: "Ghatkopar, Mumbai",
+          area: "3,700 Sq. Ft.",
+          scope: "Specialized R&D Laboratory, Fume Hood MEP Integration, Cleanroom Flooring & Office Wing",
+          clientAbout: "Fortune 500 packaging and materials science leader requiring a precision R&D testing laboratory integrated with fume hood exhaust MEP, chemical-resistant island benches, and an adjacent glass-partitioned office wing.",
+          materials: ["Chemical-Resistant Lab Benches", "Fume Hood Exhaust MEP", "Epoxy Cleanroom Flooring", "Acoustic Glass Office Wing"],
+          summary: "Specialized R&D Laboratory, Fume Hood MEP Integration, Cleanroom Flooring & Office Wing executed in Ghatkopar.",
+          images: [
+            { url: "https://images.unsplash.com/photo-1581093588401-fbb62a02f120?auto=format&fit=crop&w=1200&q=80", caption: "R&D Laboratory Island Workstations & Fume Hood" },
+            { url: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80", caption: "Adjacent Corporate Office & Conference Wing" }
+          ]
+        },
+        {
+          id: 8,
+          title: "Choksey Chemicals",
+          category: "Corporate",
+          location: "Wadhwa Epicenter, Chembur",
+          area: "2,500 Sq. Ft.",
+          scope: "Corporate Office Fit-Out, Fluted Acoustic Wall Paneling, Lounge & Director Cabin",
+          clientAbout: "Established specialty construction chemicals brand seeking a refined executive suite at Wadhwa Epicenter featuring warm fluted wall panels, linear ceiling lighting, and bespoke director cabins.",
+          materials: ["Fluted Acoustic Wall Panels", "Linear Recessed LEDs", "Frosted Glass Partitions", "Custom Veneer Director Desk"],
+          summary: "Corporate Office Fit-Out, Fluted Acoustic Wall Paneling, Lounge & Director Cabin at Wadhwa Epicenter, Chembur.",
+          images: [
+            { url: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80", caption: "Workstation Bay & Linear Ceiling Illumination" },
+            { url: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80", caption: "Executive Lounge & Media Wall" }
+          ]
+        },
+        {
+          id: 9,
+          title: "Revantage Advisory & Realtors LLP",
+          category: "Corporate",
+          location: "Wadhwa Epicenter, Chembur",
+          area: "2,000 Sq. Ft.",
+          scope: "3D Visualization to Turnkey Execution, Reception, Puja Niche & Open Workstation Bay",
+          clientAbout: "Real estate advisory firm at Wadhwa Epicenter delivered from initial 3D concept renders through turnkey handover—complete with custom marble reception, serene backlit Puja niche, biophilic ceiling mesh, and 20+ workstations.",
+          materials: ["Marble & Veneer Reception", "Backlit Puja Niche", "Expanded Metal Ceiling Mesh", "Acoustic Glass Meeting Room"],
+          summary: "3D Visualization to Turnkey Execution, Reception, Puja Niche & Open Workstation Bay at Wadhwa Epicenter.",
+          images: [
+            { url: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=80", caption: "Executed Reception & Meeting Lounge" },
+            { url: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80", caption: "Pre-Construction 3D Concept Visualization" }
+          ]
+        },
+        {
+          id: 10,
+          title: "Merisis",
+          category: "Corporate",
+          location: "BKC Balaram, Mumbai",
+          area: "1,800 Sq. Ft.",
+          scope: "Boutique Investment Banking Office, Biophilic Reception & Conference Suite",
+          clientAbout: "Boutique investment banking and advisory firm in Bandra Kurla Complex (BKC) featuring a sculptural backlit reception desk, biophilic moss feature wall, and walnut boardroom.",
+          materials: ["Biophilic Moss Wall", "Curved Backlit Reception", "Walnut Boardroom Table", "Acoustic Cubicle Partitions"],
+          summary: "Boutique Investment Banking Office, Biophilic Reception & Conference Suite executed at BKC Balaram.",
+          images: [
+            { url: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80", caption: "BKC Reception & Biophilic Brand Wall" },
+            { url: "https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1200&q=80", caption: "Executive Deal Conference Suite" }
+          ]
+        },
+        {
+          id: 11,
+          title: "Calcullattor",
+          category: "Commercial",
+          location: "Wadhwa Epicenter, Chembur",
+          area: "1,500 Sq. Ft.",
+          scope: "Experiential Retail & Consultation Studio, Arched Display Niches & Brass Accents",
+          clientAbout: "Bespoke consultation and experiential retail studio featuring fluted white reception with brushed brass banding, illuminated arched display niches, and custom mural consultation rooms.",
+          materials: ["Brushed Brass Banding", "Backlit Arched Display Niches", "Satvario Porcelain Flooring", "Suspended Halo Lighting"],
+          summary: "Experiential Retail & Consultation Studio, Arched Display Niches & Brass Accents at Wadhwa Epicenter.",
+          images: [
+            { url: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80", caption: "Experiential Display Bar & Arched Shelving" },
+            { url: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80", caption: "Fluted Reception & Brass Detail" }
+          ]
+        },
+        {
+          id: 12,
+          title: "Thrius Pharma Expertize",
+          category: "Commercial",
+          location: "Thane Hiranandani Solus",
+          area: "800 Sq. Ft.",
+          scope: "Compact Executive Office, Custom Backlit Entrance, Conference Room & Pantry",
+          clientAbout: "High-efficiency 800 sq. ft. pharmaceutical consultancy suite at Hiranandani Solus, Thane—maximizing every square foot with a dramatic backlit entrance facade, 6-seater conference room, workstation bay, and concealed pantry.",
+          materials: ["Backlit Architectural Entrance", "Acoustic Textured Wall Panels", "Compact Modular Pantry", "Glass Conference Partition"],
+          summary: "Compact Executive Office, Custom Backlit Entrance, Conference Room & Pantry at Thane Hiranandani Solus.",
+          images: [
+            { url: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80", caption: "Backlit Entrance Facade & Workstation Bay" },
+            { url: "https://images.unsplash.com/photo-1497215842964-222b430dc094?auto=format&fit=crop&w=1200&q=80", caption: "6-Seater Glass Conference Room" }
+          ]
+        },
+        {
+          id: 13,
+          title: "Dr. Virendra Orthopedic Clinic",
+          category: "Healthcare & Education",
+          location: "Wadhwa Epicenter, Chembur",
+          area: "750 Sq. Ft.",
+          scope: "Modern Orthopedic Consultation Clinic, Fluted Reception, Examination Suites & Biophilic Wall",
+          clientAbout: "Specialist orthopedic consultation clinic designed around patient calm and clinical precision—featuring a curved fluted reception, vertical biophilic garden wall, olive-sage architectural paneling, and private consultation & examination suites.",
+          materials: ["Curved Fluted Reception", "Vertical Biophilic Garden", "Sage Architectural Panelling", "Clinical Examination Cabinetry"],
+          summary: "Modern Orthopedic Consultation Clinic, Fluted Reception, Examination Suites & Biophilic Wall at Wadhwa Epicenter.",
+          images: [
+            { url: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80", caption: "Clinic Reception & Patient Waiting Lounge" },
+            { url: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80", caption: "Consultation Suite & Examination Bay" }
+          ]
+        }
+      ],
+      reviews: [
+        {
+          author: "Revantage Advisory & Realtors LLP",
+          role: "Corporate Client • Wadhwa Epicenter",
+          project: "2,000 Sq. Ft. Turnkey Office",
+          quote: "Xtend Design Studio translated our 3D renders into reality with extraordinary accuracy—from the marble reception and Puja niche to the workstation bay and acoustic meeting room."
+        },
+        {
+          author: "Operations & Facilities Lead",
+          role: "Enterprise Client • Andheri East",
+          project: "25,000 Sq. Ft. Corporate Campus",
+          quote: "Managing a 25,000 sq. ft. fit-out requires disciplined MEP coordination and transparent BOQ tracking. Akshay and Shital's team delivered on schedule with zero cost surprises."
+        },
+        {
+          author: "Dr. Virendra",
+          role: "Orthopedic Specialist • Chembur",
+          project: "750 Sq. Ft. Consultation Clinic",
+          quote: "They transformed a compact commercial unit into a warm, soothing, and highly functional orthopedic clinic with thoughtful patient flow and refined finishes."
+        }
+      ],
+      faqs: [
+        {
+          q: "How does your turnkey process ensure zero budget surprises?",
+          a: "Before starting civil or MEP work, we finalize space planning, photorealistic 3D visuals, and material boards to lock a transparent, itemized Bill of Quantities (BOQ). Every hardware grade, laminate code, and MEP specification is approved upfront."
+        },
+        {
+          q: "Can you execute specialized spaces like R&D laboratories, clinics, and preschools alongside corporate offices?",
+          a: "Yes. Beyond corporate offices (up to 25,000+ sq. ft.), our team has delivered specialized R&D labs with fume hood MEP integration (Sealed Air), orthopedic clinics (Dr. Virendra Clinic), and child-safe preschools (Eager Beaver)."
+        },
+        {
+          q: "What is the typical execution timeline for a turnkey project in Mumbai?",
+          a: "Compact offices and clinics (750–2,500 sq. ft.) are typically handed over in 30 to 45 days. Mid-to-large corporate floorplates (4,000–25,000 sq. ft.) take 45 to 90 days depending on bare-shell HVAC and civil requirements."
+        },
+        {
+          q: "Do you take on standalone 2D space planning, MEP consulting, or 3D visualization?",
+          a: "Yes. While most clients engage us for full turnkey execution, we also offer standalone Space Planning, Design Concepts, MEP Consultancy, Modular Furniture, and Photorealistic 3D Visuals."
+        }
+      ]
+    };
+
+    // Load saved state from localStorage or initialize from XTEND PROFILE_2026 defaults
+    const STORAGE_KEY = 'xtendStudioProfile2026_v3';
+    // Clear any legacy keys from older drafts automatically
+    try {
+      ['xtendStudioProfile2026', 'xtendStudioProfile2026_v1', 'xtendStudioProfile2026_v2'].forEach(k => localStorage.removeItem(k));
+    } catch (e) {}
+
+    let studioState = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(defaultStudioState));
+
+    function saveStudioState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(studioState));
+      } catch (err) {
+        console.warn('Browser localStorage capacity reached; changes stay active in current session. Use Export JSON to save a backup.');
+      }
+    }
+
+    function resetAllSiteData() {
+      localStorage.removeItem('xtendStudioProfile2026_v2');
+      studioState = JSON.parse(JSON.stringify(defaultStudioState));
+      applyAllStateToDOM();
+    }
+
+    // -------------------- PRIVATE PRINCIPAL ACCESS AUTHENTICATION --------------------
+    let isStudioAuthenticated = sessionStorage.getItem('xtendPrincipalUnlocked') === 'true';
+
+    function syncAdminVisibility() {
+      const navPill = document.getElementById('navbar-admin-pill');
+      if (navPill) {
+        if (isStudioAuthenticated) {
+          navPill.classList.remove('hidden');
+          navPill.classList.add('inline-flex');
+        } else {
+          navPill.classList.add('hidden');
+          navPill.classList.remove('inline-flex');
+        }
+      }
+      document.querySelectorAll('.admin-only-trigger').forEach(el => {
+        if (isStudioAuthenticated) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+    }
+
+    let pendingAdminTab = null;
+
+    function openStudioAdmin(tabName = null) {
+      if (isStudioAuthenticated) {
+        toggleAdminDrawer(tabName);
+        return;
+      }
+      pendingAdminTab = tabName;
+      const modal = document.getElementById('admin-login-modal');
+      const err = document.getElementById('admin-login-error');
+      const input = document.getElementById('admin-passcode-input');
+      if (err) err.classList.add('hidden');
+      if (input) input.value = '';
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => input && input.focus(), 60);
+      }
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('admin-login-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function verifyAdminPasscode(e) {
+      e.preventDefault();
+      const entered = (document.getElementById('admin-passcode-input').value || '').trim();
+      const expected = studioState.adminPasscode || 'XTEND2026';
+      if (entered === expected) {
+        isStudioAuthenticated = true;
+        sessionStorage.setItem('xtendPrincipalUnlocked', 'true');
+        syncAdminVisibility();
+        closeAdminLoginModal();
+        toggleAdminDrawer(pendingAdminTab || 'general');
+      } else {
+        document.getElementById('admin-login-error').classList.remove('hidden');
+      }
+    }
+
+    function lockStudioAdmin() {
+      isStudioAuthenticated = false;
+      sessionStorage.removeItem('xtendPrincipalUnlocked');
+      syncAdminVisibility();
+      const drawer = document.getElementById('admin-drawer');
+      if (drawer) drawer.classList.add('translate-x-full');
+    }
+
+    function changeAdminPasscode() {
+      const newCode = (document.getElementById('admin-new-passcode').value || '').trim();
+      if (!newCode) return;
+      studioState.adminPasscode = newCode;
+      saveStudioState();
+      document.getElementById('admin-new-passcode').value = '';
+      const msg = document.getElementById('passcode-updated-msg');
+      if (msg) {
+        msg.classList.remove('hidden');
+        setTimeout(() => msg.classList.add('hidden'), 4000);
+      }
+    }
+
+    // Bakes current studioState directly into a standalone index.html file for live deployment
+    function downloadUpdatedSiteHTML() {
+      const rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const serializedState = JSON.stringify(studioState, null, 2);
+      const updatedHtml = rawHtml.replace(
+        /const defaultStudioState = \{[\s\S]*?\n    \};/,
+        `const defaultStudioState = ${serializedState};`
+      );
+      const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Secret Principal Shortcut: Ctrl + Shift + X (or Cmd + Shift + X)
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'x') {
+        e.preventDefault();
+        openStudioAdmin();
+      }
+    });
+
+    function exportSiteJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(studioState, null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", "xtend-design-studio-config.json");
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+    }
+
+    function importSiteJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.projects) {
+            studioState = parsed;
+            saveStudioState();
+            applyAllStateToDOM();
+          }
+        } catch (err) {
+          console.error('Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // -------------------- SYNC STATE TO DOM --------------------
+    function applyAllStateToDOM() {
+      document.getElementById('hero-bg-img').src = studioState.heroBg;
+      document.getElementById('hero-subheadline').textContent = studioState.subheadline;
+
+      // Logo & Monogram Display
+      const svgMark = document.getElementById('brand-svg-mark');
+      const letterMark = document.getElementById('brand-letter-mark');
+      const customImg = document.getElementById('brand-custom-img');
+
+      if (studioState.customLogoImg) {
+        svgMark.classList.add('hidden');
+        letterMark.classList.add('hidden');
+        customImg.src = studioState.customLogoImg;
+        customImg.classList.remove('hidden');
+      } else if (studioState.monogramLetters) {
+        svgMark.classList.add('hidden');
+        customImg.classList.add('hidden');
+        letterMark.textContent = studioState.monogramLetters;
+        letterMark.classList.remove('hidden');
+      } else {
+        customImg.classList.add('hidden');
+        letterMark.classList.add('hidden');
+        svgMark.classList.remove('hidden');
+      }
+
+      // Contact & WhatsApp Links (No raw personal phone number exposed)
+      const waDigits = (studioState.whatsappDigits || '919867772262').replace(/\D/g, '');
+      const defaultWaHref = `https://wa.me/${waDigits}?text=${encodeURIComponent('Hello Xtend Design Studio, I would like to discuss a turnkey interior project.')}`;
+
+      document.getElementById('hero-email-text').textContent = studioState.email;
+      document.getElementById('hero-email-btn').href = `mailto:${studioState.email}`;
+      document.getElementById('hero-wa-btn').href = defaultWaHref;
+      document.getElementById('mobile-wa-btn').href = defaultWaHref;
+      document.getElementById('contact-wa-card').href = defaultWaHref;
+      document.getElementById('footer-wa').href = defaultWaHref;
+
+      document.getElementById('contact-email-display').textContent = studioState.email;
+      document.getElementById('contact-email-card').href = `mailto:${studioState.email}`;
+      document.getElementById('contact-address-display').textContent = studioState.address;
+      document.getElementById('footer-email').textContent = studioState.email;
+      document.getElementById('footer-email').href = `mailto:${studioState.email}`;
+
+      ['nav-linkedin', 'hero-linkedin-link', 'contact-linkedin-btn', 'footer-linkedin'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = studioState.linkedin;
+      });
+      ['nav-instagram', 'hero-instagram-link', 'contact-instagram-btn', 'footer-instagram'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = studioState.instagram;
+      });
+
+      // Comparison Slider Images
+      document.getElementById('ba-before-img').src = studioState.baBeforeImg;
+      document.getElementById('ba-after-img').src = studioState.baAfterImg;
+
+      // Flagship Spotlight
+      const sc = studioState.showcase;
+      document.getElementById('showcase-img').src = sc.img;
+      document.getElementById('showcase-category').textContent = sc.category;
+      document.getElementById('showcase-title').textContent = sc.title;
+      document.getElementById('showcase-location-badge').textContent = sc.location;
+      document.getElementById('showcase-area').textContent = sc.area;
+      document.getElementById('showcase-timeline').textContent = sc.timeline;
+      document.getElementById('showcase-scope').textContent = sc.scope;
+      document.getElementById('showcase-material').textContent = sc.material;
+      document.getElementById('showcase-client-about').textContent = sc.clientAbout;
+
+      // Sync Admin Inputs
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+      setVal('admin-monogram-input', studioState.monogramLetters || '');
+      setVal('admin-cad-preset', studioState.cadPreset || 'corporate');
+      syncCustom3dImageDOM();
+      setVal('admin-headline-input', `${studioState.headlineLine1} ${studioState.headlineLine2}`);
+      setVal('admin-subheadline-input', studioState.subheadline);
+      setVal('admin-email-input', studioState.email);
+      setVal('admin-phone-input', studioState.whatsappDigits);
+      setVal('admin-address-input', studioState.address);
+      setVal('admin-linkedin-input', studioState.linkedin);
+      setVal('admin-instagram-input', studioState.instagram);
+
+      setVal('sc-title-input', sc.title);
+      setVal('sc-cat-input', sc.category);
+      setVal('sc-loc-input', sc.location);
+      setVal('sc-area-input', sc.area);
+      setVal('sc-time-input', sc.timeline);
+      setVal('sc-scope-input', sc.scope);
+      setVal('sc-mat-input', sc.material);
+      setVal('sc-client-input', sc.clientAbout);
+
+      document.getElementById('count-all').textContent = studioState.projects.length;
+
+      renderClientLogos();
+      renderProjects(activeCategory);
+      renderReviews();
+      renderFaqs();
+      updateEstimator();
+    }
+
+    // -------------------- COLLABORATORS LOGO MARQUEE --------------------
+    function renderClientLogos() {
+      const track = document.getElementById('client-marquee-track');
+      const items = [...studioState.clientLogos, ...studioState.clientLogos];
+      track.innerHTML = items.map(logo => `
+        <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-obsidian/90 glass-border hover:border-brass/40 transition shrink-0">
+          ${logo.img 
+            ? `<img src="${logo.img}" alt="${logo.name}" class="h-7 w-auto object-contain brightness-110" />` 
+            : `<span class="w-1.5 h-1.5 rounded-full bg-brass"></span>`
+          }
+          <span class="font-mono text-xs tracking-[0.18em] text-satvario/90 uppercase">${logo.name}</span>
+        </div>
+      `).join('');
+    }
+
+    function addClientLogo(e) {
+      e.preventDefault();
+      const name = document.getElementById('logo-name-input').value.trim();
+      const file = document.getElementById('logo-file-input').files[0];
+      if (!name) return;
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          studioState.clientLogos.unshift({ name, img: ev.target.result });
+          saveStudioState();
+          renderClientLogos();
+          e.target.reset();
+        };
+        reader.readAsDataURL(file);
+      } else {
+        studioState.clientLogos.unshift({ name, img: "" });
+        saveStudioState();
+        renderClientLogos();
+        e.target.reset();
+      }
+    }
+    // -------------------- ALL 13 PROJECTS RENDERING & NATIVE ASPECT LIGHTBOX --------------------
+    let activeCategory = 'All';
+
+    function renderProjects(category = 'All') {
+      const grid = document.getElementById('projects-grid');
+      const filtered = category === 'All'
+        ? studioState.projects
+        : studioState.projects.filter(p => p.category === category);
+
+      grid.innerHTML = filtered.map(p => {
+        const cover = p.images[0]?.url || "https://placehold.co/800x600/18181E/C6A87C?text=Xtend+Project";
+        return `
+          <article onclick="openProjectModal(${p.id})" class="break-inside-avoid mb-8 tilt-card group cursor-pointer rounded-2xl bg-charcoal glass-border hover:border-brass/50 overflow-hidden flex flex-col justify-between">
+            <div>
+              <!-- Native Aspect Ratio Image Frame (No forced cropping) -->
+              <div class="relative overflow-hidden bg-panel">
+                <img 
+                  src="${cover}" 
+                  onerror="this.src='https://placehold.co/800x600/18181E/C6A87C?text=${encodeURIComponent(p.title)}'"
+                  alt="${p.title}" 
+                  class="w-full h-auto block group-hover:scale-[1.03] transition duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent pointer-events-none"></div>
+                <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-obsidian/85 backdrop-blur-md glass-border font-mono text-[10px] uppercase tracking-wider text-brass">
+                  ${p.category}
+                </span>
+                <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-md bg-obsidian/85 backdrop-blur-md glass-border font-mono text-[10px] text-satvario">
+                  ${p.images.length} Photo${p.images.length > 1 ? 's' : ''}
+                </span>
+                <span class="absolute bottom-3.5 right-3.5 px-2.5 py-1 rounded bg-obsidian/90 font-mono text-[11px] text-brassLight font-medium">
+                  ${p.area}
+                </span>
+              </div>
+
+              <div class="p-6">
+                <div class="font-mono text-[11px] text-stone uppercase tracking-wider">${p.location}</div>
+                <h3 class="font-serif text-2xl sm:text-[26px] text-satvario group-hover:text-brass transition mt-1 leading-snug">${p.title}</h3>
+                <p class="text-stone text-xs sm:text-sm mt-2.5 line-clamp-2 leading-relaxed">${p.scope || p.summary}</p>
+              </div>
+            </div>
+
+            <div class="px-6 py-4 border-t border-white/[0.09] flex items-center justify-between font-mono text-[11px] text-brass">
+              <span>Inspect Case Study &amp; Gallery</span>
+              <span class="group-hover:translate-x-1 transition">→</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Sync Admin Project List
+      document.getElementById('admin-proj-count').textContent = studioState.projects.length;
+      document.getElementById('count-all').textContent = studioState.projects.length;
+      document.getElementById('admin-project-list').innerHTML = studioState.projects.map(p => `
+        <div class="flex items-center justify-between p-2.5 rounded-lg bg-obsidian glass-border text-xs">
+          <div class="truncate pr-2">
+            <div class="text-satvario font-medium truncate">${p.title} <span class="text-brass font-mono text-[10px]">(${p.area})</span></div>
+            <div class="font-mono text-[10px] text-stone">${p.category} • ${p.location}</div>
+          </div>
+          <button onclick="deleteProject(${p.id})" class="px-2 py-1 rounded bg-red-500/15 text-red-400 font-mono text-[10px] hover:bg-red-500/25 shrink-0">Delete</button>
+        </div>
+      `).join('');
+
+      initCardTilt();
+    }
+
+    function filterProjects(category) {
+      activeCategory = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = btn.dataset.filter === category
+          ? 'filter-btn active px-4 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider bg-brass text-obsidian font-semibold transition'
+          : 'filter-btn px-4 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider bg-panel glass-border text-stone hover:text-satvario transition';
+      });
+      renderProjects(category);
+    }
+
+    function deleteProject(id) {
+      studioState.projects = studioState.projects.filter(p => p.id !== id);
+      saveStudioState();
+      renderProjects(activeCategory);
+    }
+
+    // Lightbox Case Study Modal with True Native Aspect Ratio & Natural Scale (No Manual Toggle)
+    let currentModalProject = null;
+    let currentModalPhotoIndex = 0;
+
+    function openProjectModal(id) {
+      const p = studioState.projects.find(item => item.id === id);
+      if (!p) return;
+      currentModalProject = p;
+      currentModalPhotoIndex = 0;
+      renderModalContent();
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function selectModalPhoto(idx) {
+      currentModalPhotoIndex = idx;
+      renderModalContent();
+    }
+
+    function renderModalContent() {
+      const p = currentModalProject;
+      const activePhoto = p.images[currentModalPhotoIndex] || p.images[0];
+      const inquirySubject = encodeURIComponent(`Project Inquiry: Similar to ${p.title} (${p.area})`);
+      const waDigits = (studioState.whatsappDigits || '919867772262').replace(/\D/g, '');
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="p-6 sm:p-10 space-y-8">
+          
+          <!-- Modal Header -->
+          <div>
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs text-brass uppercase tracking-wider">
+              <span>${p.category}</span>
+              <span>•</span>
+              <span>${p.location}</span>
+              <span>•</span>
+              <span>${p.area}</span>
+            </div>
+            <h3 class="font-serif text-3xl sm:text-5xl text-satvario mt-2">${p.title}</h3>
+          </div>
+
+          <!-- Native Aspect Ratio Photo Stage (Automatically preserves Landscape, Portrait, or Square scale) -->
+          <div class="rounded-2xl bg-obsidian glass-border p-3 sm:p-5 flex flex-col items-center justify-center">
+            <div class="w-full flex items-center justify-center overflow-hidden rounded-xl bg-panel/60">
+              <img 
+                src="${activePhoto.url}" 
+                alt="${activePhoto.caption || p.title}" 
+                class="w-auto h-auto max-w-full max-h-[68vh] object-contain mx-auto block"
+              />
+            </div>
+            <div class="w-full flex items-center justify-between mt-3 px-1 font-mono text-[11px] text-stone">
+              <span>${activePhoto.caption || p.title}</span>
+              <span class="uppercase text-brass">Native Scale • ${currentModalPhotoIndex + 1} / ${p.images.length}</span>
+            </div>
+          </div>
+
+          <!-- Multi-Photo Thumbnail Strip (Preserves Native Thumbnail Proportions) -->
+          ${p.images.length > 1 ? `
+            <div class="flex items-center gap-3 overflow-x-auto pb-2">
+              ${p.images.map((img, idx) => `
+                <button onclick="selectModalPhoto(${idx})" class="shrink-0 h-20 rounded-lg overflow-hidden border-2 bg-obsidian transition ${idx === currentModalPhotoIndex ? 'border-brass scale-105' : 'border-transparent opacity-60 hover:opacity-100'}">
+                  <img src="${img.url}" alt="View ${idx + 1}" class="h-full w-auto object-contain" />
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <!-- Specifications & About Client -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <div class="md:col-span-7 space-y-4">
+              <div class="font-mono text-xs uppercase tracking-wider text-brass">Scope &amp; Architectural Brief</div>
+              <p class="text-stone text-sm sm:text-base leading-relaxed">${p.summary}</p>
+              ${p.clientAbout ? `
+                <div class="p-4 rounded-xl bg-obsidian glass-border">
+                  <div class="font-mono text-[10px] uppercase tracking-wider text-brass mb-1">About The Client</div>
+                  <p class="text-xs sm:text-sm text-stone leading-relaxed">${p.clientAbout}</p>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="md:col-span-5 space-y-4">
+              <div class="p-4 rounded-xl bg-obsidian glass-border font-mono space-y-3">
+                <div class="flex justify-between text-xs"><span class="text-stone">CARPET AREA:</span><span class="text-satvario">${p.area}</span></div>
+                <div class="flex justify-between text-xs"><span class="text-stone">LOCATION:</span><span class="text-brass">${p.location}</span></div>
+                <div class="flex justify-between text-xs"><span class="text-stone">EXECUTION:</span><span class="text-emerald-400">Turnkey Delivery</span></div>
+              </div>
+              <div>
+                <div class="font-mono text-[10px] uppercase text-stone mb-2">Key Specifications &amp; Finishes</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${p.materials.map(m => `<span class="px-2.5 py-1 rounded bg-obsidian glass-border font-mono text-[11px] text-satvario">${m}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Direct Action Buttons (WhatsApp & Email only — no raw phone number displayed) -->
+          <div class="pt-5 border-t border-white/[0.09] flex flex-col sm:flex-row gap-3">
+            <a href="https://wa.me/${waDigits}?text=${inquirySubject}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian font-semibold text-xs uppercase tracking-wider transition">
+              Chat on WhatsApp
+            </a>
+            <a href="mailto:${studioState.email}?subject=${inquirySubject}" class="flex-1 text-center py-3.5 px-5 rounded-xl bg-panel glass-border text-satvario font-mono text-xs uppercase tracking-wider transition">
+              Request Similar BOQ via Email
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Add Multi-Photo Project from Studio Admin (Preserves Native Photo Dimensions Automatically)
+    function addMultiPhotoProject(e) {
+      e.preventDefault();
+      const title = document.getElementById('np-title').value.trim();
+      const category = document.getElementById('np-category').value;
+      const location = document.getElementById('np-location').value.trim();
+      const area = document.getElementById('np-area').value.trim();
+      const summary = document.getElementById('np-summary').value.trim();
+      const files = Array.from(document.getElementById('np-files').files);
+
+      const finalizeProject = (imgArray) => {
+        studioState.projects.unshift({
+          id: Date.now(),
+          title,
+          category,
+          location,
+          area,
+          scope: summary,
+          clientAbout: summary,
+          materials: ["Turnkey Fit-Out", "Custom Modular Furniture", "MEP & Lighting"],
+          summary,
+          images: imgArray
+        });
+        saveStudioState();
+        filterProjects('All');
+        e.target.reset();
+        toggleAdminDrawer();
+        document.getElementById('section-05').scrollIntoView({ behavior: 'smooth' });
+      };
+
+      if (files.length === 0) {
+        finalizeProject([{
+          url: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80",
+          caption: `${title} — Primary View`
+        }]);
+        return;
+      }
+
+      const loadedImages = [];
+      let processed = 0;
+
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          loadedImages[idx] = {
+            url: ev.target.result,
+            caption: `${title} — View 0${idx + 1}`
+          };
+          processed++;
+          if (processed === files.length) {
+            finalizeProject(loadedImages);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // -------------------- REVIEWS & FAQ ACCORDION --------------------
+    function renderReviews() {
+      document.getElementById('reviews-grid').innerHTML = studioState.reviews.map(r => `
+        <div class="p-8 rounded-2xl bg-charcoal glass-border flex flex-col justify-between">
+          <div>
+            <div class="font-serif text-4xl text-brass leading-none mb-4">“</div>
+            <p class="text-satvario/90 text-sm sm:text-base leading-relaxed italic">
+              ${r.quote}
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-white/[0.09]">
+            <div class="font-semibold text-sm text-satvario">${r.author}</div>
+            <div class="font-mono text-[11px] text-stone mt-0.5">${r.role}</div>
+            <div class="font-mono text-[10px] text-brass mt-1">${r.project}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addClientReview(e) {
+      e.preventDefault();
+      studioState.reviews.unshift({
+        author: document.getElementById('rev-author').value.trim(),
+        role: "Verified Enterprise Client",
+        project: document.getElementById('rev-project').value.trim(),
+        quote: document.getElementById('rev-quote').value.trim()
+      });
+      saveStudioState();
+      renderReviews();
+      e.target.reset();
+    }
+
+    function renderFaqs() {
+      document.getElementById('faq-list').innerHTML = studioState.faqs.map((item, idx) => `
+        <div class="rounded-2xl bg-charcoal glass-border overflow-hidden">
+          <button onclick="toggleFaqItem(${idx})" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-panel/40 transition">
+            <span class="font-serif text-xl sm:text-2xl text-satvario">${item.q}</span>
+            <span id="faq-icon-${idx}" class="font-mono text-brass text-lg transition-transform">${idx === 0 ? '−' : '+'}</span>
+          </button>
+          <div id="faq-body-${idx}" class="${idx === 0 ? '' : 'hidden'} px-6 pb-6 text-stone text-sm sm:text-base leading-relaxed border-t border-white/[0.06] pt-4">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaqItem(idx) {
+      const body = document.getElementById(`faq-body-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    function addFaqItem(e) {
+      e.preventDefault();
+      studioState.faqs.push({
+        q: document.getElementById('faq-q').value.trim(),
+        a: document.getElementById('faq-a').value.trim()
+      });
+      saveStudioState();
+      renderFaqs();
+      e.target.reset();
+    }
+
+    // -------------------- PINNED SCROLLYTELLING SEQUENCE --------------------
+    const storyStages = [
+      {
+        img: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=85",
+        tag: "● 01 / SPATIAL AUDIT & MEP FEASIBILITY",
+        metric: "GRID TOLERANCE: ±1.5 MM",
+        caption: "Site Diagnostics & MEP Load Engineering",
+        sub: "Bare-shell feasibility verification prior to GFC release"
+      },
+      {
+        img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85",
+        tag: "◆ 02 / CONCEPT & PHOTOREALISTIC 3D",
+        metric: "LIGHTING: 3000K CRI 95+",
+        caption: "Ray-Traced 3D Visuals & Material Boards",
+        sub: "Every veneer, marble vein, and acoustic partition approved upfront"
+      },
+      {
+        img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85",
+        tag: "■ 03 / BOQ & MODULAR ENGINEERING",
+        metric: "COST VARIANCE: 0.0%",
+        caption: "Itemized BOQ & Factory Modular Production",
+        sub: "Transparent milestone schedules eliminating mid-project surprises"
+      },
+      {
+        img: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=85",
+        tag: "✓ 04 / TURNKEY EXECUTION & HANDOVER",
+        metric: "QC AUDIT: 50 / 50 PASSED",
+        caption: "Snag-Free Ready-to-Occupy Delivery",
+        sub: "Full-time site supervision across civil, carpentry, and MEP trades"
+      }
+    ];
+
+    let currentStoryStep = 0;
+
+    function activateStoryStep(index) {
+      if (index === currentStoryStep) return;
+      currentStoryStep = index;
+
+      document.querySelectorAll('.story-step').forEach((el, i) => {
+        el.classList.toggle('active', i === index);
+      });
+
+      document.querySelectorAll('.story-dot').forEach((dot, i) => {
+        dot.className = i === index
+          ? 'story-dot w-6 h-1.5 rounded-full bg-brass transition-all'
+          : 'story-dot w-2 h-1.5 rounded-full bg-satvario/25 transition-all';
+      });
+
+      const stage = storyStages[index];
+      const imgEl = document.getElementById('story-visual-img');
+      imgEl.style.opacity = '0.35';
+      imgEl.style.transform = 'scale(1.04)';
+
+      setTimeout(() => {
+        imgEl.src = stage.img;
+        document.getElementById('story-hud-tag').textContent = stage.tag;
+        document.getElementById('story-hud-metric').textContent = stage.metric;
+        document.getElementById('story-hud-caption').textContent = stage.caption;
+        document.getElementById('story-hud-sub').textContent = stage.sub;
+        imgEl.style.opacity = '1';
+        imgEl.style.transform = 'scale(1)';
+      }, 220);
+    }
+
+    function initScrollytellingObserver() {
+      const steps = document.querySelectorAll('.story-step');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const idx = parseInt(entry.target.dataset.step, 10);
+            activateStoryStep(idx);
+          }
+        });
+      }, { rootMargin: '-35% 0px -35% 0px', threshold: 0.1 });
+
+      steps.forEach(step => observer.observe(step));
+    }
+
+    // -------------------- REALISTIC 2026 MUMBAI TURNKEY BUDGET ESTIMATOR --------------------
+    let estState = { type: 'corporate', tier: 'executive', area: 6500 };
+
+    // Calibrated to 2026 Mumbai Turnkey Fit-Out Rates (₹2,200 – ₹7,800/sq.ft.)
+    const baseRates2026 = {
+      essential: 2200,
+      executive: 3600,
+      luxury: 5900
+    };
+
+    const typeMultipliers = {
+      corporate: 1.0,
+      healthcare: 1.25,
+      retail: 1.15,
+      residential: 1.1
+    };
+
+    function formatINR(amount) {
+      if (amount >= 10000000) {
+        return `₹${(amount / 10000000).toFixed(2)} Cr`;
+      }
+      return `₹${(amount / 100000).toFixed(1)} L`;
+    }
+
+    function setEstType(type) {
+      estState.type = type;
+      document.querySelectorAll('.est-type-btn').forEach(btn => {
+        btn.className = btn.dataset.type === type
+          ? 'est-type-btn py-3 px-2.5 rounded-xl text-xs bg-brass text-obsidian font-semibold transition'
+          : 'est-type-btn py-3 px-2.5 rounded-xl text-xs bg-panel glass-border text-stone hover:text-satvario transition';
+      });
+      updateEstimator();
+    }
+
+    function setEstTier(tier) {
+      estState.tier = tier;
+      document.querySelectorAll('.est-tier-btn').forEach(btn => {
+        btn.className = btn.dataset.tier === tier
+          ? 'est-tier-btn p-3.5 rounded-xl text-left bg-brass/15 glass-border-brass text-satvario transition'
+          : 'est-tier-btn p-3.5 rounded-xl text-left bg-panel glass-border text-stone hover:text-satvario transition';
+      });
+      updateEstimator();
+    }
+
+    function updateEstimator() {
+      const slider = document.getElementById('area-slider');
+      if (!slider) return;
+      const area = parseInt(slider.value, 10) || 6500;
+      estState.area = area;
+
+      const areaDisplay = document.getElementById('area-value');
+      if (areaDisplay) areaDisplay.textContent = area.toLocaleString('en-IN');
+
+      const baseRate = baseRates2026[estState.tier] || 3600;
+      const mult = typeMultipliers[estState.type] || 1.0;
+      const effectiveRate = Math.round(baseRate * mult);
+
+      const minTotal = area * effectiveRate;
+      const maxTotal = Math.round(minTotal * 1.15);
+
+      const budgetEl = document.getElementById('est-budget');
+      if (budgetEl) budgetEl.textContent = `${formatINR(minTotal)} – ${formatINR(maxTotal)}`;
+
+      const rateEl = document.getElementById('est-rate-basis');
+      if (rateEl) rateEl.textContent = `₹${effectiveRate.toLocaleString('en-IN')} / sq.ft.`;
+
+      let timelineText = '4 – 6 Weeks';
+      if (area > 2500 && area <= 8000) timelineText = '6 – 9 Weeks';
+      else if (area > 8000 && area <= 18000) timelineText = '9 – 12 Weeks';
+      else if (area > 18000) timelineText = '12 – 16 Weeks';
+
+      const timeEl = document.getElementById('est-timeline');
+      if (timeEl) timeEl.textContent = timelineText;
+
+      const waDigits = (studioState.whatsappDigits || '919867772262').replace(/\D/g, '');
+      const quoteMsg = `Hello Xtend Design Studio, I generated a turnkey estimate on your website:\n• Typology: ${estState.type.toUpperCase()}\n• Area: ${area.toLocaleString('en-IN')} sq. ft.\n• Tier: ${estState.tier.toUpperCase()} (₹${effectiveRate.toLocaleString('en-IN')}/sq.ft.)\n• Est. Budget: ${formatINR(minTotal)} – ${formatINR(maxTotal)}\n• Timeline: ${timelineText}`;
+
+      const waCta = document.getElementById('est-whatsapp-cta');
+      if (waCta) waCta.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(quoteMsg)}`;
+
+      const emailCta = document.getElementById('est-email-cta');
+      if (emailCta) {
+        emailCta.href = `mailto:${studioState.email}?subject=${encodeURIComponent(`Turnkey BOQ Request — ${area.toLocaleString('en-IN')} Sq. Ft.`)}&body=${encodeURIComponent(quoteMsg)}`;
+      }
+    }
+
+    // -------------------- SMOOTH BLUR-TO-CLEAR 7 CHAPTERS ENGINE --------------------
+    function initBlurToClearChapters() {
+      const chapters = document.querySelectorAll('.chapter-section');
+      if (!chapters.length) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('chapter-in-view');
+            entry.target.classList.remove('chapter-passed');
+          } else {
+            const rect = entry.boundingClientRect;
+            if (rect.top < 0) {
+              entry.target.classList.remove('chapter-in-view');
+              entry.target.classList.add('chapter-passed');
+            } else {
+              entry.target.classList.remove('chapter-in-view', 'chapter-passed');
+            }
+          }
+        });
+      }, {
+        rootMargin: '-12% 0px -12% 0px',
+        threshold: 0.06
+      });
+
+      chapters.forEach(ch => observer.observe(ch));
+    }
+
+    // -------------------- RENDER-TO-REALITY BEFORE/AFTER SLIDER --------------------
+    function initBeforeAfterSlider() {
+      const container = document.getElementById('ba-container');
+      const beforeWrapper = document.getElementById('ba-before-wrapper');
+      const divider = document.getElementById('ba-divider');
+      if (!container || !beforeWrapper || !divider) return;
+
+      let isDragging = false;
+
+      const updatePosition = (clientX) => {
+        const rect = container.getBoundingClientRect();
+        let pct = ((clientX - rect.left) / rect.width) * 100;
+        pct = Math.max(4, Math.min(96, pct));
+        beforeWrapper.style.width = `${pct}%`;
+        divider.style.left = `${pct}%`;
+      };
+
+      container.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        updatePosition(e.clientX);
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (isDragging) updatePosition(e.clientX);
+      });
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+
+      container.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        if (e.touches[0]) updatePosition(e.touches[0].clientX);
+      }, { passive: true });
+      container.addEventListener('touchmove', (e) => {
+        if (isDragging && e.touches[0]) updatePosition(e.touches[0].clientX);
+      }, { passive: true });
+      window.addEventListener('touchend', () => {
+        isDragging = false;
+      });
+    }
+
+    // -------------------- LEAD INQUIRY FORM HANDLERS --------------------
+    function buildLeadMessage() {
+      const name = document.getElementById('lead-name').value.trim();
+      const contact = document.getElementById('lead-contact').value.trim();
+      const type = document.getElementById('lead-type').value;
+      const location = document.getElementById('lead-location').value.trim() || 'Mumbai';
+      const area = document.getElementById('lead-area').value.trim() || 'TBD';
+      const notes = document.getElementById('lead-notes').value.trim() || 'Standard turnkey inquiry';
+
+      return `Hello Xtend Design Studio,\n\nNew Project Inquiry:\n• Name: ${name}\n• Company / Contact: ${contact}\n• Category: ${type}\n• Location: ${location}\n• Carpet Area: ${area}\n• Brief: ${notes}`;
+    }
+
+    function handleLeadSubmit(e) {
+      e.preventDefault();
+      const msg = buildLeadMessage();
+      const feedback = document.getElementById('form-feedback');
+      if (feedback) feedback.classList.remove('hidden');
+      window.location.href = `mailto:${studioState.email}?subject=${encodeURIComponent('New Turnkey Project Inquiry — Xtend Design Studio')}&body=${encodeURIComponent(msg)}`;
+    }
+
+    function submitLeadToWhatsApp() {
+      const name = document.getElementById('lead-name').value.trim();
+      if (!name) {
+        document.getElementById('lead-name').focus();
+        return;
+      }
+      const msg = buildLeadMessage();
+      const feedback = document.getElementById('form-feedback');
+      if (feedback) feedback.classList.remove('hidden');
+      const waDigits = (studioState.whatsappDigits || '919867772262').replace(/\D/g, '');
+      window.open(`https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // -------------------- STUDIO ADMIN DRAWER & LIVE CMS CONTROLS --------------------
+    function toggleAdminDrawer(tabName) {
+      if (!isStudioAuthenticated) {
+        openStudioAdmin(tabName);
+        return;
+      }
+      const drawer = document.getElementById('admin-drawer');
+      if (!drawer) return;
+      const isClosed = drawer.classList.contains('translate-x-full');
+      if (isClosed) {
+        drawer.classList.remove('translate-x-full');
+        if (tabName) switchAdminTab(tabName);
+      } else if (tabName) {
+        switchAdminTab(tabName);
+      } else {
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById(`admin-panel-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.className = btn.dataset.tab === tabName
+          ? 'admin-tab-btn py-3 text-brass border-b-2 border-brass'
+          : 'admin-tab-btn py-3 text-stone hover:text-satvario';
+      });
+    }
+
+    function clearCustomLogo() {
+      studioState.customLogoImg = '';
+      studioState.monogramLetters = '';
+      saveStudioState();
+      applyAllStateToDOM();
+    }
+
+    function syncCustom3dImageDOM() {
+      const canvas = document.getElementById('hero-3d-canvas');
+      const custom3d = document.getElementById('hero-3d-custom-img');
+      if (!canvas || !custom3d) return;
+      if (studioState.custom3dImg) {
+        canvas.classList.add('hidden');
+        custom3d.src = studioState.custom3dImg;
+        custom3d.classList.remove('hidden');
+      } else {
+        custom3d.classList.add('hidden');
+        canvas.classList.remove('hidden');
+      }
+    }
+
+    function updateCadPreset() {
+      const sel = document.getElementById('admin-cad-preset');
+      if (!sel) return;
+      studioState.cadPreset = sel.value;
+      studioState.custom3dImg = '';
+      saveStudioState();
+      syncCustom3dImageDOM();
+      if (window.rebuildHeroCadScene) window.rebuildHeroCadScene(studioState.cadPreset);
+    }
+
+    function reset3dViewport() {
+      studioState.custom3dImg = '';
+      saveStudioState();
+      syncCustom3dImageDOM();
+    }
+
+    function updateGeneralSettings() {
+      studioState.monogramLetters = document.getElementById('admin-monogram-input').value.trim().toUpperCase();
+      studioState.subheadline = document.getElementById('admin-subheadline-input').value;
+      studioState.email = document.getElementById('admin-email-input').value.trim() || 'info@xtenddesignstudio.com';
+      studioState.whatsappDigits = document.getElementById('admin-phone-input').value.trim() || '919867772262';
+      studioState.address = document.getElementById('admin-address-input').value.trim();
+      studioState.linkedin = document.getElementById('admin-linkedin-input').value.trim() || 'https://www.linkedin.com';
+      studioState.instagram = document.getElementById('admin-instagram-input').value.trim() || 'https://www.instagram.com';
+
+      const fullHeadline = document.getElementById('admin-headline-input').value.trim();
+      if (fullHeadline) {
+        const parts = fullHeadline.split('.');
+        studioState.headlineLine1 = parts[0] ? parts[0].trim() + '.' : fullHeadline;
+        studioState.headlineLine2 = parts[1] ? parts.slice(1).join('.').trim() : '';
+        const h1 = document.getElementById('hero-headline');
+        if (h1) {
+          h1.innerHTML = `
+            <span class="line-mask"><span class="line-reveal in-view">${studioState.headlineLine1}</span></span>
+            ${studioState.headlineLine2 ? `<span class="line-mask"><span class="line-reveal in-view"><span class="italic text-brass">${studioState.headlineLine2}</span></span></span>` : ''}
+          `;
+        }
+      }
+
+      saveStudioState();
+      applyAllStateToDOM();
+    }
+
+    function updateShowcaseLive() {
+      studioState.showcase.title = document.getElementById('sc-title-input').value;
+      studioState.showcase.category = document.getElementById('sc-cat-input').value;
+      studioState.showcase.location = document.getElementById('sc-loc-input').value;
+      studioState.showcase.area = document.getElementById('sc-area-input').value;
+      studioState.showcase.timeline = document.getElementById('sc-time-input').value;
+      studioState.showcase.scope = document.getElementById('sc-scope-input').value;
+      studioState.showcase.material = document.getElementById('sc-mat-input').value;
+      studioState.showcase.clientAbout = document.getElementById('sc-client-input').value;
+      saveStudioState();
+      applyAllStateToDOM();
+    }
+
+    function handleSingleImageUpload(e, targetKey) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const dataUrl = ev.target.result;
+        if (targetKey === 'customLogo') studioState.customLogoImg = dataUrl;
+        else if (targetKey === 'custom3dImg') studioState.custom3dImg = dataUrl;
+        else if (targetKey === 'heroBg') studioState.heroBg = dataUrl;
+        else if (targetKey === 'showcaseImg') studioState.showcase.img = dataUrl;
+        else if (targetKey === 'baBefore') studioState.baBeforeImg = dataUrl;
+        else if (targetKey === 'baAfter') studioState.baAfterImg = dataUrl;
+
+        saveStudioState();
+        applyAllStateToDOM();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // -------------------- DETAILED ARCHITECTURAL CAD WIREFRAME MODEL (THREE.JS) --------------------
+    function initHeroThreeJS() {
+      const canvas = document.getElementById('hero-3d-canvas');
+      const stage = document.getElementById('hero-3d-stage');
+      if (!canvas || !stage || typeof THREE === 'undefined') return;
+
+      const scene = new THREE.Scene();
+      const getSize = () => ({
+        w: stage.clientWidth || 480,
+        h: stage.clientHeight || 420
+      });
+
+      const initial = getSize();
+      const camera = new THREE.PerspectiveCamera(34, initial.w / initial.h, 0.1, 100);
+      camera.position.set(0, 6.6, 8.2);
+      camera.lookAt(0, 0.1, 0);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: window.innerWidth >= 768, powerPreference: 'high-performance' });
+      renderer.setSize(initial.w, initial.h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2));
+
+      // Pause 3D GPU rendering automatically when hero scrolls off-screen or browser tab is hidden
+      let isStageVisible = true;
+      const stageObserver = new IntersectionObserver((entries) => {
+        isStageVisible = entries[0].isIntersecting;
+      }, { threshold: 0.02 });
+      stageObserver.observe(stage);
+
+      const layoutGroup = new THREE.Group();
+      layoutGroup.position.set(0, -0.22, 0);
+      layoutGroup.rotation.set(0.24, -0.56, 0);
+      scene.add(layoutGroup);
+
+      let ceilingGroup = new THREE.Group();
+
+      // Architectural CAD Line Palette (Zero bright glare, crisp technical lineweights)
+      const brassLineMat = new THREE.LineBasicMaterial({ color: 0xC6A87C, transparent: true, opacity: 0.48 });
+      const brightBrassMat = new THREE.LineBasicMaterial({ color: 0xDFC49B, transparent: true, opacity: 0.68 });
+      const wallLineMat = new THREE.LineBasicMaterial({ color: 0xB5B0A6, transparent: true, opacity: 0.28 });
+      const detailLineMat = new THREE.LineBasicMaterial({ color: 0x8F8A80, transparent: true, opacity: 0.19 });
+      const glassFillMat = new THREE.MeshBasicMaterial({
+        color: 0xC6A87C,
+        transparent: true,
+        opacity: 0.035,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+
+      // Helper: Extruded CAD Shape Wireframe (creates true architectural profiles, curves & chamfers)
+      function addExtrudedCad(parent, shape, depth, x, y, z, lineMat = wallLineMat, fillMat = null, rotX = -Math.PI / 2, rotY = 0) {
+        const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 20 });
+        const edges = new THREE.EdgesGeometry(geo, 18);
+        const wire = new THREE.LineSegments(edges, lineMat);
+        const holder = new THREE.Group();
+        holder.position.set(x, y, z);
+        holder.rotation.set(rotX, rotY, 0);
+        holder.add(wire);
+        if (fillMat) {
+          holder.add(new THREE.Mesh(geo, fillMat));
+        }
+        parent.add(holder);
+        return holder;
+      }
+
+      // Helper: Crisp Box Wireframe for structural members
+      function addBoxCad(parent, w, h, d, x, y, z, lineMat = wallLineMat, fillMat = null, rotY = 0) {
+        const geo = new THREE.BoxGeometry(w, h, d);
+        const edges = new THREE.EdgesGeometry(geo);
+        const wire = new THREE.LineSegments(edges, lineMat);
+        const holder = new THREE.Group();
+        holder.position.set(x, y, z);
+        holder.rotation.y = rotY;
+        holder.add(wire);
+        if (fillMat) holder.add(new THREE.Mesh(geo, fillMat));
+        parent.add(holder);
+        return holder;
+      }
+
+      // Helper: Architectural Door Leaf + 90-degree Floor Swing Arc
+      function addDoorWithSwing(parent, x, z, width = 0.72, height = 1.15, dir = 1, rotY = 0) {
+        const g = new THREE.Group();
+        g.position.set(x, 0, z);
+        g.rotation.y = rotY;
+        // Door frame jambs & header
+        addBoxCad(g, 0.04, height, 0.12, -width / 2, height / 2, 0, brightBrassMat);
+        addBoxCad(g, 0.04, height, 0.12, width / 2, height / 2, 0, brightBrassMat);
+        addBoxCad(g, width, 0.04, 0.12, 0, height, 0, brightBrassMat);
+        // Open door leaf at 45 deg
+        addBoxCad(g, width * 0.94, height - 0.02, 0.03, -width / 2 + (width * 0.34), (height - 0.02) / 2, dir * width * 0.34, brassLineMat, glassFillMat, -dir * Math.PI / 4);
+        // Floor swing arc
+        const arcPts = [];
+        for (let i = 0; i <= 16; i++) {
+          const a = (i / 16) * (Math.PI / 2);
+          arcPts.push(new THREE.Vector3(-width / 2 + Math.cos(a) * width, 0.015, dir * Math.sin(a) * width));
+        }
+        g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(arcPts), brassLineMat));
+        parent.add(g);
+      }
+
+      // Helper: Detailed Ergonomic Task Chair (5-star base, stem, contoured seat & backrest)
+      function addTaskChair(parent, x, z, rotY = 0) {
+        const c = new THREE.Group();
+        c.position.set(x, 0, z);
+        c.rotation.y = rotY;
+        // 5-star caster base
+        for (let i = 0; i < 5; i++) {
+          const ang = (i / 5) * Math.PI * 2;
+          const pts = [new THREE.Vector3(0, 0.04, 0), new THREE.Vector3(Math.cos(ang) * 0.17, 0.03, Math.sin(ang) * 0.17)];
+          c.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), detailLineMat));
+        }
+        // Hydraulic column
+        addBoxCad(c, 0.03, 0.18, 0.03, 0, 0.12, 0, detailLineMat);
+        // Contoured seat cushion
+        const seatShape = new THREE.Shape();
+        seatShape.moveTo(-0.14, -0.13);
+        seatShape.lineTo(0.14, -0.13);
+        seatShape.quadraticCurveTo(0.16, 0, 0.13, 0.14);
+        seatShape.lineTo(-0.13, 0.14);
+        seatShape.quadraticCurveTo(-0.16, 0, -0.14, -0.13);
+        addExtrudedCad(c, seatShape, 0.04, 0, 0.21, 0, brassLineMat, glassFillMat);
+        // Curved backrest & armrests
+        addBoxCad(c, 0.24, 0.24, 0.03, 0, 0.37, -0.13, brassLineMat);
+        addBoxCad(c, 0.025, 0.11, 0.16, -0.15, 0.28, -0.02, detailLineMat);
+        addBoxCad(c, 0.025, 0.11, 0.16, 0.15, 0.28, -0.02, detailLineMat);
+        parent.add(c);
+      }
+
+      // Helper: Detailed Dual-Monitor Workstation Desk with Legs, Privacy Screen & CPU
+      function addWorkstationUnit(parent, x, z, rotY = 0) {
+        const u = new THREE.Group();
+        u.position.set(x, 0, z);
+        u.rotation.y = rotY;
+        // Tabletop + steel frame legs
+        addBoxCad(u, 1.32, 0.03, 0.62, 0, 0.34, 0, brassLineMat, glassFillMat);
+        addBoxCad(u, 0.03, 0.33, 0.56, -0.62, 0.165, 0, detailLineMat);
+        addBoxCad(u, 0.03, 0.33, 0.56, 0.62, 0.165, 0, detailLineMat);
+        // Acoustic fabric divider screen
+        addBoxCad(u, 1.3, 0.22, 0.025, 0, 0.45, 0, brightBrassMat, glassFillMat);
+        // 4 Monitors + stands (2 back-to-back)
+        [-0.34, 0.34].forEach(mx => {
+          addBoxCad(u, 0.26, 0.16, 0.02, mx, 0.46, -0.14, brightBrassMat);
+          addBoxCad(u, 0.04, 0.06, 0.04, mx, 0.37, -0.15, detailLineMat);
+          addBoxCad(u, 0.26, 0.16, 0.02, mx, 0.46, 0.14, brightBrassMat);
+          addBoxCad(u, 0.04, 0.06, 0.04, mx, 0.37, 0.15, detailLineMat);
+          addTaskChair(u, mx, -0.46, 0);
+          addTaskChair(u, mx, 0.46, Math.PI);
+        });
+        parent.add(u);
+      }
+
+      // Helper: Glazed Partition Wall with Mullion Frames & Transom
+      function addGlazedPartition(parent, length, height, x, z, rotY = 0) {
+        const p = new THREE.Group();
+        p.position.set(x, 0, z);
+        p.rotation.y = rotY;
+        // Top & bottom aluminum channels
+        addBoxCad(p, length, 0.04, 0.06, 0, 0.02, 0, brightBrassMat);
+        addBoxCad(p, length, 0.04, 0.06, 0, height - 0.02, 0, brightBrassMat);
+        // Transom bar at 0.98m
+        addBoxCad(p, length, 0.025, 0.05, 0, 0.98, 0, brassLineMat);
+        // Vertical mullions every ~0.65m
+        const bays = Math.max(2, Math.round(length / 0.65));
+        for (let i = 0; i <= bays; i++) {
+          const mx = -length / 2 + (i / bays) * length;
+          addBoxCad(p, 0.03, height, 0.05, mx, height / 2, 0, brassLineMat);
+        }
+        // Subtle translucent glass pane
+        const pane = new THREE.Mesh(new THREE.PlaneGeometry(length, height), glassFillMat);
+        pane.position.y = height / 2;
+        p.add(pane);
+        parent.add(p);
+      }
+
+      function buildFloorplanLayout(preset = 'corporate') {
+        while (layoutGroup.children.length > 0) {
+          layoutGroup.remove(layoutGroup.children[0]);
+        }
+
+        const labelEl = document.getElementById('cad-stage-label');
+        const zonesEl = document.getElementById('cad-stage-zones');
+
+        // Base CAD Grid & Double-Line Perimeter Structural Slab
+        const cadGrid = new THREE.GridHelper(11.5, 23, 0x7A6648, 0x1C1C24);
+        cadGrid.position.y = -0.01;
+        cadGrid.material.transparent = true;
+        cadGrid.material.opacity = 0.24;
+        layoutGroup.add(cadGrid);
+
+        addBoxCad(layoutGroup, 9.0, 0.12, 6.2, 0, -0.06, 0, brassLineMat, glassFillMat);
+        addBoxCad(layoutGroup, 9.24, 0.04, 6.44, 0, -0.02, 0, detailLineMat);
+
+        // Structural I-Beam / Concrete Columns
+        [[-4.35, -2.95], [0, -2.95], [4.35, -2.95], [-4.35, 0], [0, 0], [4.35, 0], [-4.35, 2.95], [0, 2.95], [4.35, 2.95]].forEach(([cx, cz]) => {
+          addBoxCad(layoutGroup, 0.22, 1.44, 0.22, cx, 0.72, cz, brightBrassMat, glassFillMat);
+          addBoxCad(layoutGroup, 0.3, 0.04, 0.3, cx, 0.02, cz, brassLineMat);
+        });
+
+        // Ceiling Group (Suspended architectural louvers + HVAC diffusers)
+        ceilingGroup = new THREE.Group();
+        ceilingGroup.position.y = 1.54;
+        layoutGroup.add(ceilingGroup);
+
+        if (preset === 'executive') {
+          if (labelEl) labelEl.textContent = '● CAD PLAN: EXECUTIVE SUITE & LOUNGE';
+          if (zonesEl) zonesEl.textContent = 'ZONES: DIRECTOR CABIN • PRIVATE BOARDROOM • LOUNGE';
+
+          // Large Executive L-Desk + Credenza + Lounge Sofa Set
+          addGlazedPartition(layoutGroup, 4.4, 1.32, -2.1, -0.2, 0);
+          addGlazedPartition(layoutGroup, 2.7, 1.32, 0.1, -1.55, Math.PI / 2);
+          addDoorWithSwing(layoutGroup, -0.6, -0.2, 0.76, 1.18, 1, 0);
+
+          // Sculpted Director Desk
+          const deskShape = new THREE.Shape();
+          deskShape.moveTo(-1.1, -0.4);
+          deskShape.lineTo(1.1, -0.4);
+          deskShape.quadraticCurveTo(1.25, 0, 1.1, 0.4);
+          deskShape.lineTo(-1.1, 0.4);
+          deskShape.quadraticCurveTo(-1.25, 0, -1.1, -0.4);
+          addExtrudedCad(layoutGroup, deskShape, 0.06, -2.2, 0.34, -1.75, brightBrassMat, glassFillMat);
+          addBoxCad(layoutGroup, 1.6, 0.34, 0.45, -2.2, 0.17, -1.75, brassLineMat);
+          addTaskChair(layoutGroup, -2.2, -2.35, 0);
+          addTaskChair(layoutGroup, -2.65, -1.15, Math.PI * 0.85);
+          addTaskChair(layoutGroup, -1.75, -1.15, -Math.PI * 0.85);
+
+          // Lounge Sofa & Coffee Table (Front-Left)
+          addBoxCad(layoutGroup, 1.9, 0.24, 0.72, -2.4, 0.12, 2.0, brassLineMat, glassFillMat);
+          addBoxCad(layoutGroup, 1.9, 0.44, 0.14, -2.4, 0.22, 2.3, brightBrassMat);
+          addBoxCad(layoutGroup, 1.0, 0.16, 0.55, -2.4, 0.08, 1.15, brightBrassMat, glassFillMat);
+
+          // 12-Seater Chamfered Boardroom (Right Wing)
+          addGlazedPartition(layoutGroup, 3.8, 1.32, 2.3, -0.2, 0);
+          addGlazedPartition(layoutGroup, 2.7, 1.32, 0.4, -1.55, Math.PI / 2);
+          addDoorWithSwing(layoutGroup, 1.1, -0.2, 0.76, 1.18, 1, 0);
+          addBoxCad(layoutGroup, 2.7, 0.05, 0.95, 2.35, 0.35, -1.65, brightBrassMat, glassFillMat);
+          addBoxCad(layoutGroup, 1.8, 0.34, 0.42, 2.35, 0.17, -1.65, wallLineMat);
+          for (let i = -1.0; i <= 1.0; i += 0.5) {
+            addTaskChair(layoutGroup, 2.35 + i, -1.02, Math.PI);
+            addTaskChair(layoutGroup, 2.35 + i, -2.28, 0);
+          }
+
+          // Linear Architectural Ceiling Louvers
+          for (let lx = -3.4; lx <= 3.4; lx += 0.45) {
+            addBoxCad(ceilingGroup, 0.04, 0.08, 5.2, lx, 0, 0, brassLineMat);
+          }
+          return;
+        }
+
+        if (preset === 'studio') {
+          if (labelEl) labelEl.textContent = '● CAD PLAN: OPEN DESIGN STUDIO';
+          if (zonesEl) zonesEl.textContent = 'ZONES: COLLABORATION PODS • MATERIAL LIBRARY • DESKS';
+
+          // Open Studio Workstation Islands + Material Library Shelving + Amphitheater Steps
+          [[-2.4, -1.5], [1.6, -1.5], [-2.4, 1.4], [1.6, 1.4]].forEach(([wx, wz]) => {
+            addWorkstationUnit(layoutGroup, wx, wz, 0);
+          });
+          // Material Library Wall Rack (Back Wall)
+          for (let s = 0.25; s <= 1.25; s += 0.25) {
+            addBoxCad(layoutGroup, 5.4, 0.03, 0.36, 0, s, -2.75, brightBrassMat, glassFillMat);
+          }
+          for (let v = -2.7; v <= 2.7; v += 0.9) {
+            addBoxCad(layoutGroup, 0.03, 1.3, 0.36, v, 0.65, -2.75, wallLineMat);
+          }
+          // Hexagonal Suspended Acoustic Ceiling Grid
+          const hexGeo = new THREE.EdgesGeometry(new THREE.RingGeometry(1.1, 1.22, 6));
+          const hex1 = new THREE.LineSegments(hexGeo, brightBrassMat);
+          hex1.rotation.x = Math.PI / 2;
+          hex1.position.set(-1.6, 0, 0);
+          ceilingGroup.add(hex1);
+          const hex2 = new THREE.LineSegments(hexGeo, brightBrassMat);
+          hex2.rotation.x = Math.PI / 2;
+          hex2.position.set(1.6, 0, 0);
+          ceilingGroup.add(hex2);
+          return;
+        }
+
+        // DEFAULT PRESET: CORPORATE FLOORPLATE (Detailed CAD Architecture)
+        if (labelEl) labelEl.textContent = '● CAD PLAN: CORPORATE FLOORPLATE';
+        if (zonesEl) zonesEl.textContent = 'ZONES: RECEPTION • CABINS • BOARDROOM • BAYS';
+
+        // 1. Curved Executive Reception Desk + Fluted Feature Backdrop (Front-Left)
+        const recShape = new THREE.Shape();
+        recShape.moveTo(-1.1, 0);
+        recShape.quadraticCurveTo(0, 0.55, 1.1, 0);
+        recShape.lineTo(0.92, -0.36);
+        recShape.quadraticCurveTo(0, 0.12, -0.92, -0.36);
+        recShape.closePath();
+        addExtrudedCad(layoutGroup, recShape, 0.48, -2.75, 0, 2.05, brightBrassMat, glassFillMat, -Math.PI / 2, -0.22);
+
+        // Fluted Feature Wall behind Reception
+        addBoxCad(layoutGroup, 2.3, 1.3, 0.08, -2.95, 0.65, 1.15, brassLineMat, glassFillMat);
+        for (let f = -1.05; f <= 1.05; f += 0.15) {
+          addBoxCad(layoutGroup, 0.025, 1.22, 0.12, -2.95 + f, 0.64, 1.15, brightBrassMat);
+        }
+        // Lounge Seating + Coffee Table
+        addBoxCad(layoutGroup, 1.35, 0.24, 0.54, -3.45, 0.12, 2.55, wallLineMat, glassFillMat);
+        addBoxCad(layoutGroup, 1.35, 0.42, 0.12, -3.45, 0.21, 2.76, brassLineMat);
+        addBoxCad(layoutGroup, 0.68, 0.16, 0.42, -3.45, 0.08, 1.9, brightBrassMat);
+
+        // 2. Two Glass-Partitioned Executive Cabins with Doors & Swing Arcs (Back-Left)
+        addGlazedPartition(layoutGroup, 2.15, 1.3, -3.28, -0.55, 0);
+        addGlazedPartition(layoutGroup, 2.4, 1.3, -2.2, -1.75, Math.PI / 2);
+        addDoorWithSwing(layoutGroup, -2.75, -0.55, 0.68, 1.14, 1, 0);
+
+        addGlazedPartition(layoutGroup, 2.1, 1.3, -1.15, -0.55, 0);
+        addGlazedPartition(layoutGroup, 2.4, 1.3, -0.1, -1.75, Math.PI / 2);
+        addDoorWithSwing(layoutGroup, -0.65, -0.55, 0.68, 1.14, 1, 0);
+
+        // Executive L-Desks, Credenzas & Task Chairs inside both cabins
+        [-3.28, -1.15].forEach(cx => {
+          addBoxCad(layoutGroup, 1.18, 0.04, 0.54, cx, 0.34, -1.78, brightBrassMat, glassFillMat);
+          addBoxCad(layoutGroup, 0.48, 0.32, 0.85, cx + 0.35, 0.16, -2.1, wallLineMat);
+          addBoxCad(layoutGroup, 1.3, 0.38, 0.28, cx, 0.19, -2.78, detailLineMat);
+          addTaskChair(layoutGroup, cx, -2.32, 0);
+          addTaskChair(layoutGroup, cx - 0.28, -1.25, Math.PI);
+          addTaskChair(layoutGroup, cx + 0.28, -1.25, Math.PI);
+        });
+
+        // 3. Central Glass Boardroom with Chamfered Table & 10 Chairs (Back-Right)
+        addGlazedPartition(layoutGroup, 3.6, 1.32, 2.25, -0.55, 0);
+        addGlazedPartition(layoutGroup, 2.4, 1.32, 0.45, -1.75, Math.PI / 2);
+        addDoorWithSwing(layoutGroup, 1.05, -0.55, 0.72, 1.16, 1, 0);
+
+        // Chamfered Boardroom Table
+        const tblShape = new THREE.Shape();
+        tblShape.moveTo(-1.1, -0.34);
+        tblShape.lineTo(1.1, -0.34);
+        tblShape.lineTo(1.24, -0.2);
+        tblShape.lineTo(1.24, 0.2);
+        tblShape.lineTo(1.1, 0.34);
+        tblShape.lineTo(-1.1, 0.34);
+        tblShape.lineTo(-1.24, 0.2);
+        tblShape.lineTo(-1.24, -0.2);
+        tblShape.closePath();
+        addExtrudedCad(layoutGroup, tblShape, 0.04, 2.35, 0.34, -1.8, brightBrassMat, glassFillMat);
+        addBoxCad(layoutGroup, 1.6, 0.33, 0.38, 2.35, 0.165, -1.8, wallLineMat);
+
+        for (let i = -0.85; i <= 0.85; i += 0.425) {
+          addTaskChair(layoutGroup, 2.35 + i, -1.22, Math.PI);
+          addTaskChair(layoutGroup, 2.35 + i, -2.38, 0);
+        }
+
+        // 4. Modular Workstation Clusters with Monitors & Ergonomic Chairs (Front-Right)
+        addWorkstationUnit(layoutGroup, 1.48, 1.15, 0);
+        addWorkstationUnit(layoutGroup, 3.35, 1.15, 0);
+        addWorkstationUnit(layoutGroup, 1.48, 2.35, 0);
+        addWorkstationUnit(layoutGroup, 3.35, 2.35, 0);
+
+        // 5. Suspended Architectural Ceiling Tracks & Square HVAC Diffusers
+        [-2.75, -0.45, 1.85, 3.45].forEach(lx => {
+          addBoxCad(ceilingGroup, 0.08, 0.04, 5.1, lx, 0, 0, brightBrassMat, glassFillMat);
+        });
+        [[-1.6, -1.6], [2.35, -1.8], [2.4, 1.75]].forEach(([hx, hz]) => {
+          addBoxCad(ceilingGroup, 0.48, 0.03, 0.48, hx, 0.01, hz, brassLineMat);
+          addBoxCad(ceilingGroup, 0.32, 0.03, 0.32, hx, 0.01, hz, detailLineMat);
+        });
+      }
+
+      // Build initial CAD layout & expose builder for Studio Admin preset switching
+      buildFloorplanLayout(studioState.cadPreset || 'corporate');
+      window.rebuildHeroCadScene = buildFloorplanLayout;
+
+      // Responsive Pointer, Touch & Scroll Motion Controller (Smooth, zero rotating spheres)
+      let targetMouseX = 0, targetMouseY = 0;
+      let smoothMouseX = 0, smoothMouseY = 0;
+
+      const updatePointer = (clientX, clientY) => {
+        targetMouseX = (clientX / window.innerWidth - 0.5) * 2;
+        targetMouseY = (clientY / window.innerHeight - 0.5) * 2;
+      };
+
+      window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        const sz = getSize();
+        camera.aspect = sz.w / sz.h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(sz.w, sz.h);
+      });
+
+      const clock = new THREE.Clock();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        if (!isStageVisible || document.hidden) return;
+        const elapsed = clock.getElapsedTime();
+
+        smoothMouseX += (targetMouseX - smoothMouseX) * 0.065;
+        smoothMouseY += (targetMouseY - smoothMouseY) * 0.065;
+
+        const scrollRatio = Math.min(window.scrollY / (window.innerHeight * 0.95), 1);
+
+        const baseRotY = -0.56 + Math.sin(elapsed * 0.25) * 0.14 + smoothMouseX * 0.42 + scrollRatio * 0.5;
+        const baseRotX = 0.24 + smoothMouseY * 0.22 + scrollRatio * 0.46;
+        const baseRotZ = -smoothMouseX * 0.05;
+
+        layoutGroup.rotation.y += (baseRotY - layoutGroup.rotation.y) * 0.08;
+        layoutGroup.rotation.x += (baseRotX - layoutGroup.rotation.x) * 0.08;
+        layoutGroup.rotation.z += (baseRotZ - layoutGroup.rotation.z) * 0.08;
+
+        ceilingGroup.position.y = 1.54 + Math.sin(elapsed * 0.85) * 0.04 + scrollRatio * 0.42;
+
+        camera.position.x += (smoothMouseX * 0.65 - camera.position.x) * 0.06;
+        camera.position.y += (6.6 - smoothMouseY * 0.5 + scrollRatio * 1.9 - camera.position.y) * 0.06;
+        camera.lookAt(0, 0.1, 0);
+
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // -------------------- PARALLAX, CURSOR FOLLOWER & 3D CARD TILT --------------------
+    function initParallaxAndScroll() {
+      const heroImg = document.getElementById('hero-bg-img');
+      const progressBar = document.getElementById('scroll-progress');
+
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+        progressBar.style.width = `${progress}%`;
+
+        if (heroImg && scrollY < window.innerHeight * 1.2) {
+          heroImg.style.transform = `scale(1.1) translate3d(0, ${scrollY * 0.22}px, 0)`;
+        }
+      }, { passive: true });
+    }
+
+    function initCustomCursor() {
+      const cursor = document.getElementById('arch-cursor');
+      if (!cursor) return;
+
+      let cx = -100, cy = -100, tx = -100, ty = -100;
+      window.addEventListener('mousemove', (e) => {
+        tx = e.clientX;
+        ty = e.clientY;
+      }, { passive: true });
+
+      function renderCursor() {
+        cx += (tx - cx) * 0.18;
+        cy += (ty - cy) * 0.18;
+        cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
+        requestAnimationFrame(renderCursor);
+      }
+      renderCursor();
+
+      document.addEventListener('mouseover', (e) => {
+        if (e.target.closest('a, button, .cursor-pointer')) {
+          document.body.classList.add('cursor-hover');
+        } else {
+          document.body.classList.remove('cursor-hover');
+        }
+      });
+    }
+
+    function initCardTilt() {
+      if (window.matchMedia('(hover: none)').matches) return;
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+        });
+      });
+    }
+
+    function initRevealAnimations() {
+      document.querySelectorAll('.line-reveal').forEach(el => el.classList.add('in-view'));
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Boot Application on Window Load
+    window.onload = function () {
+      syncAdminVisibility();
+      applyAllStateToDOM();
+      initBlurToClearChapters();
+      initHeroThreeJS();
+      initParallaxAndScroll();
+      initCustomCursor();
+      initScrollytellingObserver();
+      initBeforeAfterSlider();
+      initRevealAnimations();
+    };
+  </script>
+</body>
+</html>
