@@ -144,7 +144,7 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 45s linear infinite;
+      animation: marqueeScroll 95s linear infinite;
     }
     .marquee-wrapper:hover .marquee-track {
       animation-play-state: paused;
@@ -2081,12 +2081,11 @@
 
       const items = [...studioState.clientLogos, ...studioState.clientLogos];
       track.innerHTML = items.map(logo => `
-        <div class="group flex items-center gap-3 px-5 py-3 rounded-xl bg-obsidian/90 glass-border hover:border-brass/40 transition shrink-0">
+        <div class="group flex items-center justify-center px-6 py-3.5 rounded-xl bg-obsidian/90 glass-border hover:border-brass/40 transition shrink-0">
           ${logo.img 
-            ? `<img src="${logo.img}" alt="${logo.name}" class="h-7 w-auto max-w-[120px] object-contain ${filterClass}" />` 
-            : `<span class="w-1.5 h-1.5 rounded-full bg-brass"></span>`
+            ? `<img src="${logo.img}" alt="${logo.name}" title="${logo.name}" class="h-8 w-auto max-w-[140px] object-contain ${filterClass}" />` 
+            : `<div class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-brass"></span><span class="font-mono text-xs tracking-[0.18em] text-satvario/90 uppercase">${logo.name}</span></div>`
           }
-          <span class="font-mono text-xs tracking-[0.18em] text-satvario/90 uppercase">${logo.name}</span>
         </div>
       `).join('');
     }
