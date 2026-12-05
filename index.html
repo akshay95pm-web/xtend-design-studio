@@ -1463,6 +1463,15 @@
       <div id="admin-panel-socialproof" class="admin-panel hidden space-y-6">
         <form onsubmit="addClientLogo(event)" class="space-y-2.5">
           <div class="font-mono text-xs uppercase text-brass">1. Add Collaborator / Client Logo</div>
+          <p class="font-mono text-[10px] text-stone">Multi-colored logos are automatically styled into a clean uniform monochrome finish.</p>
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-obsidian glass-border">
+            <span class="font-mono text-[10px] text-stone">Logo Color Finish:</span>
+            <select id="logo-style-select" onchange="updateLogoStyle()" class="px-2.5 py-1 rounded bg-charcoal glass-border text-brass text-[11px] font-mono">
+              <option value="monochrome">Uniform Off-White Monochrome (Clean)</option>
+              <option value="brass">Uniform Champagne Brass</option>
+              <option value="original">Original Brand Colors</option>
+            </select>
+          </div>
           <input type="text" id="logo-name-input" required placeholder="Company Name (e.g., Tata / Reliance)" class="w-full px-3 py-2 rounded-lg bg-obsidian glass-border text-satvario text-xs" />
           <input type="file" id="logo-file-input" accept="image/*" class="block w-full text-xs text-stone file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:bg-panel file:text-brass" />
           <button type="submit" class="w-full py-2.5 rounded-lg bg-brass text-obsidian font-semibold text-xs uppercase">Add to Collaborators Slider</button>
@@ -1492,6 +1501,7 @@
     // Complete real dataset extracted from XTEND PROFILE_2026.pdf
     const defaultStudioState = {
       adminPasscode: "XTEND2026",
+      logoStyle: "monochrome",
       customLogoImg: "",
       monogramLetters: "",
       cadPreset: "corporate",
@@ -2029,6 +2039,7 @@
       setVal('admin-address-input', studioState.address);
       setVal('admin-linkedin-input', studioState.linkedin);
       setVal('admin-instagram-input', studioState.instagram);
+      setVal('logo-style-select', studioState.logoStyle || 'monochrome');
 
       setVal('sc-title-input', sc.title);
       setVal('sc-cat-input', sc.category);
@@ -2049,13 +2060,30 @@
     }
 
     // -------------------- COLLABORATORS LOGO MARQUEE --------------------
+    function updateLogoStyle() {
+      const sel = document.getElementById('logo-style-select');
+      if (!sel) return;
+      studioState.logoStyle = sel.value;
+      saveStudioState();
+      renderClientLogos();
+    }
+
     function renderClientLogos() {
       const track = document.getElementById('client-marquee-track');
+      if (!track) return;
+      const styleMode = studioState.logoStyle || 'monochrome';
+      let filterClass = 'grayscale brightness-0 invert opacity-80 group-hover:opacity-100 transition';
+      if (styleMode === 'brass') {
+        filterClass = 'grayscale sepia saturate-200 brightness-95 hue-rotate-[5deg] opacity-85 group-hover:opacity-100 transition';
+      } else if (styleMode === 'original') {
+        filterClass = 'opacity-90 group-hover:opacity-100 transition';
+      }
+
       const items = [...studioState.clientLogos, ...studioState.clientLogos];
       track.innerHTML = items.map(logo => `
-        <div class="flex items-center gap-3 px-5 py-3 rounded-xl bg-obsidian/90 glass-border hover:border-brass/40 transition shrink-0">
+        <div class="group flex items-center gap-3 px-5 py-3 rounded-xl bg-obsidian/90 glass-border hover:border-brass/40 transition shrink-0">
           ${logo.img 
-            ? `<img src="${logo.img}" alt="${logo.name}" class="h-7 w-auto object-contain brightness-110" />` 
+            ? `<img src="${logo.img}" alt="${logo.name}" class="h-7 w-auto max-w-[120px] object-contain ${filterClass}" />` 
             : `<span class="w-1.5 h-1.5 rounded-full bg-brass"></span>`
           }
           <span class="font-mono text-xs tracking-[0.18em] text-satvario/90 uppercase">${logo.name}</span>
